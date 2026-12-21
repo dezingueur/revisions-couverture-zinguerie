@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f8eee3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Dézingueurs">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>QCM Les dézingueurs</title>
+<meta name="claude:search" content="Site de révision pour une promotion de couvreurs-zingueurs. On choisit un QCM (couverture, tuiles, zinc, sécurité, soudage), on répond question par question avec correction, explications et traduction russe en option. Une page liste aussi des documents à ouvrir et télécharger. Ressemble à une fiche de révision façon quiz en ligne.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool with an editorial poster attitude, after the Awesome Serif specimen
+   IDEA a type specimen sheet: the promo name set big in condensed serif, each QCM a specimen line; quizzes keep a zinc gutter as progress
+   PICTURE home: the promo photo as the right-hand panel of the specimen; quiz: the gutter, one hook per question
+   COLOUR cream paper, burnt orange ink, leather brown band; green and red only for right and wrong
+   TYPE Instrument Serif (display, roman + italic) + Barlow (questions, answers, labels)
+   LAYOUT home: title left, photo right, specimen list below; phone: title, photo, list. Quiz: slim brown header + gutter, question, fixed bottom bar */
+:root{color-scheme:light dark;--bg:light-dark(#f8eee3,#16100c);--paper:light-dark(#fffaf4,#221812);--ink:light-dark(#2b1b12,#f5e8da);--muted:light-dark(#7a5c49,#bfa38c);--line:light-dark(#e6d3c0,#3b2a1f);--or:light-dark(#d4622b,#f08a50);--ordk:light-dark(#b04c1d,#f5a274);--btn:light-dark(#b04c1d,#e9814a);--onbtn:light-dark(#ffffff,#1a0f09);--band:light-dark(#4a2d1e,#24170f);--bandink:#fbf1e6;--bandmuted:#dcc3ad;--ok:light-dark(#2e7d4f,#5bd08a);--okbg:light-dark(#e4f1e7,#123020);--ko:light-dark(#b4321f,#ff8a70);--kobg:light-dark(#f9e2da,#3a1a12);--serif:"Instrument Serif","Times New Roman",serif;--sans:Barlow,"Helvetica Neue",Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);overflow-x:clip;-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.emo{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-style:normal;font-weight:400;font-size:.72em;vertical-align:.08em;margin-right:.24em}
+.nw{white-space:nowrap}
+.hero{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:0 clamp(14px,2vw,26px);padding:clamp(32px,5vw,72px) max(5vw,16px) clamp(18px,2.5vw,28px)}
+.ht{display:flex;flex-direction:column;align-items:flex-start}
+h1.promo{margin:0;font-family:var(--serif);font-weight:400;color:var(--or);line-height:.9;letter-spacing:-.012em}
+.promo>span{display:block}
+.p1{font-style:italic;font-size:clamp(24px,2.6vw,36px);line-height:1.05;margin-bottom:.4em;color:var(--ordk)}
+.p2{font-size:clamp(52px,7.2vw,102px)}
+.p3{font-style:italic;font-size:clamp(46px,7.4vw,96px);white-space:nowrap}
+.p4{font-size:clamp(34px,4.5vw,64px);margin-top:.1em}
+.lead{margin:24px 0 0;font-size:17px;font-weight:500;color:var(--muted)}
+.oval{display:inline-block;margin-top:18px;padding:9px 22px;border:1.5px solid var(--or);border-radius:50%;color:var(--or);font:600 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.vert{align-self:end;margin-bottom:10px;writing-mode:vertical-rl;transform:rotate(180deg);font:600 13px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--or)}
+.pic{display:block;width:clamp(180px,20vw,250px);height:auto;margin:8px 10px 8px 0;border:7px solid #fffaf4;border-radius:4px;background:#fffaf4;box-shadow:0 14px 30px rgba(60,30,15,.28);transform:rotate(2.5deg)}
+.list{max-width:1240px;margin:0 auto;padding:clamp(24px,3.5vw,48px) max(5vw,16px) 12px}
+.qrow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:6px 28px;padding:20px 4px 18px;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
+.qrow:last-child{border-bottom:1px solid var(--line)}
+.qrow:hover .qt{color:var(--ordk)}
+.qrow:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.qt{font:400 clamp(36px,5vw,64px)/1 var(--serif);letter-spacing:-.012em;color:var(--or);text-wrap:balance}
+.qrow.it .qt{font-style:italic}
+.qm{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 20px;font-weight:600;font-size:15px;color:var(--muted);white-space:nowrap}
+.qm .has{color:var(--ok)}
+.qm .go{color:var(--ink)}
+.docsl{padding-top:0;margin-top:-12px}
+.sep{display:block;width:64px;height:2px;margin:22px 4px;border-radius:2px;background:var(--line)}
+.sep+.qrow{border-top:0}
+#list .qrow:last-child{border-bottom:0}
+main.docs{padding:clamp(18px,2.6vw,34px) max(5vw,16px) 24px}
+.dlist{max-width:760px;margin:0 auto;display:grid;gap:14px}
+.doc{padding:18px 20px 20px;border:1.5px solid var(--line);border-radius:14px;background:var(--paper)}
+.doc .src{margin:0;color:var(--muted);font-weight:600;font-size:14px}
+.doc h2{margin:6px 0 0;font:400 clamp(30px,3.6vw,40px)/1.05 var(--serif);letter-spacing:-.01em;color:var(--or);text-wrap:balance}
+.doc .dd{margin:10px 0 0;font-size:16px;line-height:1.45}
+.doc .row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin-top:16px}
+.doc .meta{color:var(--muted);font-weight:600;font-size:14px;white-space:nowrap}
+.doc .btn{text-decoration:none}
+.dnote{max-width:760px;margin:18px auto 0;color:var(--muted);font-size:15px}
+footer{max-width:1240px;margin:0 auto;padding:18px max(5vw,16px) 32px;color:var(--muted);font-size:14px}
+body.quiz footer{max-width:760px;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+.band{background:var(--band);color:var(--bandink);padding:0 max(5vw,16px) 12px}
+.bh{max-width:1100px;margin:0 auto;padding-top:clamp(16px,2.4vw,28px);display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px 0 12px;border:1px solid rgba(251,241,230,.38);border-radius:999px;color:var(--bandink);text-decoration:none;font-weight:600;font-size:15px}
+.back:hover{border-color:rgba(251,241,230,.8)}
+.back:focus-visible{outline:3px solid #f08a50;outline-offset:2px}
+.qtt h1{margin:12px 0 0;font:400 clamp(40px,5vw,62px)/1 var(--serif);letter-spacing:-.012em;color:#fff;text-wrap:balance}
+.qtt .sub{margin:8px 0 0;color:var(--bandmuted);font-size:16px}
+.stats{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid rgba(251,241,230,.38);border-radius:999px;padding:5px 14px;font-weight:600;font-size:15px;white-space:nowrap}
+.chip b{color:#7ee2a2}
+.sh{display:none}
+.fig{position:relative;max-width:1100px;height:140px;margin:8px auto 0}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+main.quiz{padding:clamp(18px,2.6vw,34px) max(5vw,16px) 24px}
+.card{max-width:760px;margin:0 auto}
+.qn{margin:0 0 6px;color:var(--muted);font-weight:600;font-size:15px}
+.tag{display:inline-block;margin-left:8px;padding:3px 12px;border:1.5px solid var(--or);border-radius:50%;color:var(--or);font:700 11px/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;vertical-align:1px}
+.q{margin:0 0 18px;font:600 clamp(20px,2.6vw,26px)/1.25 var(--sans);text-wrap:balance}
+.q .ru{display:block;margin-top:6px;font-size:.74em;line-height:1.3}
+.ru{font-weight:400;color:var(--muted)}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;min-height:56px;padding:10px 16px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);font:500 17px/1.3 var(--sans);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.opt .ru{display:block;margin-top:2px;font-size:14px}
+.opt:hover:not(:disabled){border-color:var(--or)}
+.opt:focus-visible,.btn:focus-visible,.sw input:focus-visible+.trk{outline:3px solid var(--or);outline-offset:2px}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.ko{border-color:var(--ko);background:var(--kobg)}
+.opt.dim{opacity:.5;min-height:0;padding-block:6px}
+.opt.dim .ru{display:none}
+.k{flex:none;display:grid;place-items:center;width:30px;height:30px;border:1px solid var(--line);border-radius:50%;background:var(--bg);font-weight:600;font-size:15px}
+.opt.ok .k{background:var(--ok);border-color:var(--ok);color:var(--paper)}
+.opt.ko .k{background:var(--ko);border-color:var(--ko);color:var(--paper)}
+.fb{margin:14px 0 0;font-weight:600;font-size:17px;line-height:1.35}
+.fb:empty{margin:0}
+.fb.ok{color:var(--ok)}
+.fb.ko{color:var(--ko)}
+.xp{margin:10px 0 0;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--paper);font-size:16px;line-height:1.4}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:2px solid var(--btn);border-radius:999px;background:var(--btn);color:var(--onbtn);font:600 17px var(--sans);text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn.ghost{background:transparent;color:var(--btn)}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-top:20px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.tog{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:15px;cursor:pointer}
+.tog input{width:20px;height:20px;margin:0;accent-color:var(--btn)}
+.score{margin:0;font:400 clamp(104px,17vw,160px)/.86 var(--serif);letter-spacing:-.02em;color:var(--or)}
+.score span{font-style:italic;font-size:.45em;color:var(--muted)}
+.verdict{margin:10px 0 0;font:400 italic clamp(28px,3.4vw,38px)/1.1 var(--serif)}
+.best{margin:8px 0 0;color:var(--muted);font-size:15px;font-weight:500}
+h2.sec{margin:34px 0 12px;font:400 clamp(32px,4vw,42px)/1 var(--serif);color:var(--or)}
+.errs{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.errs li{border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:12px 16px}
+.errs p{margin:0}
+.errs .eq{font-weight:600;margin-bottom:4px}
+.errs .mine{color:var(--ko)}
+.errs .good{color:var(--ok)}
+.errs .xpl{margin-top:4px;color:var(--muted)}
+.xl{color:var(--or);font-weight:600;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+.none{color:var(--ok);font-weight:600}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:10;padding:10px max(5vw,16px) calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.bari{max-width:760px;min-height:48px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sw{position:relative;display:flex;align-items:center;gap:12px;font-weight:600;font-size:17px;white-space:nowrap;cursor:pointer;user-select:none}
+.sw input{position:absolute;width:1px;height:1px;margin:0;opacity:0}
+.trk{position:relative;flex:none;width:51px;height:31px;border-radius:31px;background:light-dark(#e3dcd5,#3a322d);transition:background .2s}
+.trk::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.15),0 1px 1px rgba(0,0,0,.16);transition:transform .2s}
+.sw input:checked+.trk{background:#34c759}
+.sw input:checked+.trk::after{transform:translateX(20px)}
+.hint{color:var(--muted);font-size:14px;text-align:right}
+.drop{animation:fall .55s ease-in both}
+@keyframes fall{from{transform:translateY(-34px);opacity:0}to{transform:translateY(0);opacity:1}}
+@media(hover:none){.hint{display:none}}
+@media(max-width:899px){
+.hero{grid-template-columns:minmax(0,1fr) auto;align-items:start;padding:26px max(5vw,16px) 10px}
+.ht{display:contents}
+.promo{grid-column:1/-1}
+.lead{grid-column:1;align-self:end;margin-top:20px}
+.oval{grid-column:1;justify-self:start;align-self:start;margin-top:14px}
+.vert{display:none}
+.pic{grid-column:2;grid-row:2/4;width:clamp(124px,32vw,200px);margin:18px 8px 6px 0;border-width:5px}
+.p1{font-size:max(22px,5.4vw)}
+.p2{font-size:12.4vw}
+.p3{font-size:14vw}
+.p4{font-size:8.4vw}
+}
+@media(max-width:640px){
+.qrow{grid-template-columns:minmax(0,1fr);padding:16px 2px 14px}
+.qm{justify-content:flex-start}
+}
+@media(max-width:600px){
+.bh{flex-wrap:nowrap;align-items:center;gap:10px;padding-top:10px}
+.qh{display:flex;align-items:center;gap:10px;flex:1 1 auto}
+.back{width:40px;flex:none;justify-content:center;padding:0}
+.back .bt{display:none}
+.qtt{flex:1 1 auto}
+.qtt h1{margin:0;font-size:27px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qtt .sub,#cOk{display:none}
+.chip{padding:4px 11px;font-size:14px}
+.lg{display:none}.sh{display:inline}
+.fig{height:62px;margin-top:4px}
+.band{padding-bottom:6px}
+main.quiz{padding-top:14px}
+.qnt{display:none}
+.qn{margin-bottom:4px}
+.tag{margin-left:0}
+.q{font-size:19px;margin-bottom:12px}
+.opts{gap:7px}
+.opt{min-height:48px;padding:7px 12px;gap:12px;font-size:16px}
+.opt .ru{font-size:13px}
+.k{width:28px;height:28px;font-size:14px}
+.fb{margin-top:10px;font-size:16px}
+.xp{margin-top:8px;padding:8px 12px;font-size:15px}
+.bar{padding-top:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+.btn{min-height:46px;padding:0 18px;font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){.drop{animation:none}.trk,.trk::after{transition:none}}
+</style>
+</head>
+<body>
+<header class="band" id="qhead" hidden>
+  <div class="bh" id="bh"></div>
+  <div class="fig" id="fig" aria-hidden="true"><svg id="svg"></svg></div>
+</header>
+
+<main id="homeMain" hidden>
+  <section class="hero">
+    <div class="ht">
+      <h1 class="promo"><span class="p1">Titre pro. <span class="nw">couvreur-zingueur</span>&nbsp;|</span> <span class="p2">2ème promotion</span> <span class="p3">"Les dézingueurs"</span> <span class="p4">des Clés de l'Atelier</span></h1>
+      <p class="lead">Choisis un QCM pour réviser.</p>
+      <span class="oval" id="oval"></span>
+    </div>
+    <span class="vert" aria-hidden="true">Les dézingueurs</span>
+    <img class="pic" src="photo.jpg" width="768" height="1080" alt="Photo de la promo : un Père Noël et un lutin">
+  </section>
+  <section class="list" id="list" aria-label="QCM disponibles"></section>
+  <section class="list docsl" aria-label="Documents"><span class="sep" aria-hidden="true"></span><a class="qrow" href="#documents"><span class="qt"><span class="emo" aria-hidden="true">📄</span>Documents à télécharger</span><span class="qm"><span id="dcount"></span><span class="go">Ouvrir →</span></span></a></section>
+</main>
+
+<main class="docs" id="docsMain" hidden>
+  <section class="dlist" id="dlist" aria-label="Documents"></section>
+  <p class="dnote">Chaque lien ouvre le document sur le site officiel, d'où tu peux le télécharger.</p>
+</main>
+
+<main class="quiz" id="quizMain" hidden>
+  <section class="card" id="card" aria-live="polite"></section>
+</main>
+
+<footer>
+  <p>Créé par Alan - 2ème promotion "Les dézingueurs"</p>
+</footer>
+
+<div class="bar" id="bar" hidden>
+  <div class="bari">
+    <label class="sw"><span lang="ru">Русский</span><input type="checkbox" role="switch" id="ru"><span class="trk" aria-hidden="true"></span></label>
+    <span class="hint" id="hint"></span>
+    <button class="btn" id="next" hidden>Question suivante</button>
+  </div>
+</div>
+
+<script>
+{
+const QCMS=[
+{id:"eaux-pluviales",title:"Récolte des eaux pluviales",desc:"QCM sur le chapitre \"Ouvrages de récolte des eaux pluviales\"",
+ru:[
+["Вертикальные элементы, по которым вода стекает к основанию здания, называются:",["Встроенные желоба","Водосточные трубы","Краподины"],"Водосточные трубы отводят воду по вертикали к основанию здания. «Chéneau» горизонтален и собирает воду внизу ската, а «crapaudine» это решётка, задерживающая листья."],
+["Каков минимальный уклон водосточного или встроенного желоба?",["1 мм на метр","3 мм на метр","5 мм на метр"],"DTU 40.5 требует уклон не менее 5 мм на метр. При меньшем уклоне вода плохо стекает, а листья и песок накапливаются."],
+["Чтобы избежать засора, минимальный диаметр водосточной трубы должен составлять:",["3 см","6 см","4 см"],"Слишком узкая труба быстро забивается листьями и мусором: минимальный диаметр 6 см."],
+["Для треугольного встроенного желоба расчётное сечение нужно увеличить на:",["20 %","10 %","30 %"],"Треугольная форма хуже отводит воду: расчётное сечение увеличивают на 20 %."],
+["Желоб с развёрткой 333 мм имеет полезное сечение:",["57 см²","133 см²","113 см²"],"Полукруглый желоб с развёрткой 333 мм («33») имеет полезное сечение 113 см². Два других значения это ловушки."],
+["Каков максимальный шаг между двумя крюками подвесного желоба?",["80 см","50 см","30 см"],"Крюки висячего желоба ставят с шагом не более 50 см (DTU 40.5). При большем шаге желоб, полный воды, может прогибаться."],
+["Куда устанавливают крюк с хвостовиком?",["Сверху на стропило","На волнистый лист","На контррейку"],"Крюк с хвостом лежит на верхней грани стропила, где его хвост прибивают гвоздями: именно он держит желоб."],
+["Почему установка крюков является важным этапом?",["Она задаёт уклон или уклоны","Она заменяет пайку","Она позволяет установить компенсаторы"],"Желоб идёт по линии крюков. Устанавливая крюки, мы задаём уклон (не менее 5 мм на метр): если они выставлены неровно, вода застаивается."],
+["Почему воронка должна быть слегка конической?",["Чтобы украсить желоб","Чтобы собирать листья","Чтобы хорошо входить в водосточную трубу"],"«Naissance» это переход между желобом и водосточной трубой. Она слегка коническая и вставляется в трубу."],
+["Элементы желоба монтируют, начиная:",["С верхнего конца уклона","С середины желоба","С нижнего конца уклона"],"Начинают с нижней точки уклона и поднимаются вверх: последний элемент перекрывает предыдущий по ходу воды, и вода не упирается в кромку."],
+["На стыках элементы желоба заходят друг на друга на:",["Минимум 30 мм","Минимум 50 мм","Минимум 10 мм"],"Для пайки элементы перекрывают друг друга минимум на 30 мм (30–50 мм)."],
+["Как загибают крюки на желобе?",["Их не загибают","Не слишком туго, чтобы не мешать тепловому расширению","Очень туго, чтобы удерживать желоб"],"Цинк расширяется от тепла. Слишком туго зажатые крюки стесняли бы желоб, он деформировался бы, а швы изнашивались бы."],
+["В чём преимущество неопренового компенсатора?",["Он не требует пайки","Его можно установить в любом месте уклона","Он устанавливается только в верхней части уклона"],"Неопреновый (EPDM) компенсатор ставят в любом месте уклона. Его всё равно припаивают к обоим желобам: кладут на нахлёст, затем делают швы."],
+["Какой первый этап монтажа лежачего желоба на скате?",["Изготовить и уложить металлические подкладки","Установить крюки","Пропаять стыки"],"Начинают с металлических «doublis»: крюки, которые ставят потом, должны их перекрывать."],
+["Крюки лежачего желоба должны перекрывать подкладки на:",["Не менее 6 см","Не менее 4 см","Не менее 8 см"],"Крюки перекрывают «doublis» не менее чем на 8 см."],
+["Где размещают воронку лежачего желоба?",["Посередине желоба","Как можно ближе к углу желоба","В верхней части уклона"],"Её ставят как можно ближе к углу желоба, чтобы она принимала воду в нижней точке."],
+["Соединение из колен между воронкой и водосточной трубой называется:",["Комплект колен / отвод","Чаша","Краподина"],"«Jeu de coudes» это соединение из двух колен, которое выводит водосточную трубу от «naissance» к стене."],
+["Хомуты ставят на расстоянии, равном длине трубы минус нахлёст. Этот нахлёст составляет:",["1 см","6 см","8 см"],"Трубы вставляются друг в друга на 6 см: поэтому хомуты ставят через длину трубы минус 6 см."],
+["Как называется нижняя чугунная часть трубы, которая входит в колодец?",["Акула","Дельфин","Воронка"],"«Dauphin» это нижняя чугунная часть трубы. Она выдерживает удары и направляет воду в смотровой колодец."],
+["Для чего нужна краподина, установленная в воронке?",["Чтобы соединить воронку и желоб","Чтобы крепить трубу к стене","Чтобы задерживать листья и мусор"],"«Crapaudine» это решётка в «naissance»: она задерживает листья и мусор, чтобы водосточная труба не засорялась."]
+],
+qs:[
+{q:"Les ouvrages verticaux qui conduisent l'eau en bas du bâtiment s'appellent :",a:["Chéneaux","Tuyaux de descente","Crapaudines"],c:1,x:"Les tuyaux de descente conduisent l'eau à la verticale jusqu'au pied du bâtiment. Le chéneau est horizontal et collecte l'eau en bas de pente, et la crapaudine est la grille qui retient les feuilles."},
+{q:"Quelle est la pente minimale d'une gouttière ou d'un chéneau ?",a:["1 mm par mètre","3 mm par mètre","5 mm par mètre"],c:2,x:"Le DTU 40.5 demande une pente d'au moins 5 mm par mètre. Avec moins, l'eau s'écoule mal et les feuilles et le sable s'accumulent."},
+{q:"Pour éviter l'obstruction, le diamètre minimal d'un tuyau de descente est de :",a:["3 cm","6 cm","4 cm"],c:1,x:"Un tuyau trop étroit se bouche vite avec les feuilles et les débris : le diamètre minimal est de 6 cm."},
+{q:"Pour un chéneau triangulaire, la section calculée doit être majorée de :",a:["20 %","10 %","30 %"],c:0,x:"La forme triangulaire évacue moins bien l'eau : on majore de 20 % la section calculée."},
+{q:"Une gouttière de développé 333mm a une section utile de :",a:["57 cm2","133 cm2","113 cm2"],c:2,x:"La gouttière demi-ronde de développé 333 mm (la « 33 ») a une section utile de 113 cm². Les deux autres valeurs sont des pièges."},
+{q:"Quel est l'entraxe maximal entre 2 crochets de gouttière pendante ?",a:["80 cm","50 cm","30 cm"],c:1,x:"Les crochets d'une gouttière pendante sont espacés de 50 cm au maximum (DTU 40.5). Au delà, la gouttière pleine d'eau risque de fléchir."},
+{q:"Où se pose un crochet à queue ?",a:["Sur le dessus du chevron","Sur une plaque ondulée","Sur la contre-latte"],c:0,x:"Le crochet à queue repose sur le dessus du chevron, où sa queue est clouée : c'est lui qui porte la gouttière."},
+{q:"Pourquoi la pose des crochets est-elle une étape importante ?",a:["Elle détermine la/les pentes","Elle remplace la soudure","Elle permet de poser les joints de dilatation"],c:0,x:"La gouttière suit la ligne des crochets. En les posant, on fixe donc la pente (5 mm par mètre au minimum) : s'ils sont mal alignés, l'eau stagne."},
+{q:"Pourquoi une naissance doit-elle être légèrement conique ?",a:["Pour décorer la gouttière","Pour récupérer les feuilles","Pour bien s'emboîter avec le tuyau de descente"],c:2,x:"La naissance est le raccord entre la gouttière et le tuyau de descente. Légèrement conique, elle s'emboîte avec le tuyau."},
+{q:"On pose les éléments de gouttière en partant :",a:["De la haute pente","Du milieu de la gouttière","De la basse pente"],c:2,x:"On part de la basse pente et on remonte : l'élément posé en dernier recouvre le précédent dans le sens de l'écoulement, et l'eau ne bute pas contre une arête."},
+{q:"Aux jonctions, les éléments de gouttière se recouvrent de :",a:["30 mm minimum","50 mm minimum","10 mm minimum"],c:0,x:"Pour souder, les éléments se recouvrent de 30 mm au minimum (30 à 50 mm)."},
+{q:"Comment referme-t-on les crochets sur la gouttière ?",a:["On ne les referme pas","Sans trop serrer, pour ne pas brider la dilatation","Très serrés, pour maintenir la gouttière"],c:1,x:"Le zinc se dilate avec la chaleur. Des crochets trop serrés brideraient la gouttière, qui se déformerait et fatiguerait aux soudures."},
+{q:"Quel est l'avantage du joint de dilatation en néoprène ?",a:["Il ne demande pas de soudure","Il peut être posé à n'importe quel endroit de la pente","Il se pose uniquement en haute pente"],c:1,x:"Le joint en néoprène (EPDM) se pose à n'importe quel endroit de la pente. Il se soude quand même aux deux gouttières : on le pose sur le recouvrement puis on réalise les soudures."},
+{q:"Quelle est la 1ère étape de pose d'une gouttière rampante ?",a:["Façonner et poser les doublis métalliques","Poser les crochets","Souder les jonctions"],c:0,x:"On commence par les doublis métalliques : les crochets, posés ensuite, doivent les recouvrir."},
+{q:"Les crochets de gouttière rampante doivent recouvrir les doublis de :",a:["Au moins 6 cm","Au moins 4 cm","Au moins 8 cm"],c:2,x:"Les crochets recouvrent les doublis d'au moins 8 cm."},
+{q:"Où place-t-on la naissance d'une gouttière rampante ?",a:["Au milieu de la gouttière","Le plus près possible de l'angle de la gouttière","En haute pente"],c:1,x:"On la place au plus près de l'angle de la gouttière, pour qu'elle recueille l'eau au point bas."},
+{q:"Le raccord de coudes entre la naissance et le tuyau de descente s'appelle :",a:["Le jeu de coudes / la volée","La cuvette","La crapaudine"],c:0,x:"Le jeu de coudes est le raccord de deux coudes qui ramène le tuyau de descente de la naissance jusqu'au mur."},
+{q:"Les colliers sont espacés de la longueur d'un tuyau moins le recouvrement. Ce recouvrement est de :",a:["1 cm","6 cm","8 cm"],c:1,x:"Les tuyaux s'emboîtent de 6 cm : on espace donc les colliers de la longueur d'un tuyau moins 6 cm."},
+{q:"Comment appelle-t-on la partie basse en fonte du tuyau qui rentre dans le regard ?",a:["Le requin","Le dauphin","La naissance"],c:1,x:"Le dauphin est la partie basse en fonte du tuyau. Elle résiste aux chocs et conduit l'eau jusqu'au regard."},
+{q:"À quoi sert une crapaudine placée dans la naissance ?",a:["À raccorder la naissance et la gouttière","À fixer le tuyau au mur","À arrêter les feuilles et les détritus"],c:2,x:"La crapaudine est une grille posée dans la naissance : elle arrête les feuilles et les détritus, pour que le tuyau de descente ne se bouche pas."}
+]},
+{id:"preparer-chantier",title:"Préparer un chantier de couverture",desc:"QCM sur le chapitre \"Préparer un chantier de couverture\"",
+ru:[
+["Какой DTU распространяется на рельефную глиняную черепицу с замковым или скользящим соединением?",[],"NF DTU 40.21 относится к глиняной черепице с замковым или скользящим соединением с рельефом."],
+["Какой DTU распространяется на натуральный кровельный сланец?",[],"NF DTU 40.11 относится к натуральному кровельному сланцу."],
+["Какой DTU касается гибких подкровельных мембран?",[],"NF DTU 40.29 относится к монтажу гибких подкровельных мембран."],
+["Что такое CCTP?",["График работ на объекте","Допуск к работам","Один из DTU","Документ, описывающий материалы и конструкции этого объекта"],"CCTP (особые технические условия) описывает материалы и работы именно этого объекта. DTU же действует для всех объектов."],
+["Что такое «égout»?",["Нижняя часть ската","Место пересечения двух скатов","Боковой край ската","Верхняя часть ската"],"«Égout» это нижняя часть ската, откуда вода стекает в желоб."],
+["Что такое «faîtage»?",["Низ ската","Край фронтона","Верхняя линия пересечения двух скатов","Боковая кромка"],"«Faîtage» это верхняя линия, где сходятся два ската."],
+["Что такое «rive»?",["Верх ската","Низ ската","Линия «faîtage»","Боковой край ската"],"«Rive» это боковой край ската, со стороны фронтона."],
+["Что такое «pureau»?",["Скрытая часть черепицы","Ендова","Наклонная часть крыши","Видимая часть уложенного кровельного элемента"],"«Pureau» это видимая часть уложенного элемента кровли, которую не закрывает вышележащий ряд."],
+["При высоте 2,00 м и горизонтальном заложении 5,00 м уклон составляет:",[]],
+["Уклон 100 % соответствует:",[],"Уклон 100 % означает подъём на 1 м на 1 м по горизонтали: это угол 45°."],
+["Сланцевая плитка 40 x 30 см, нахлёст 8 см, «pureau» составляет:",["11 см","15 см","16 см","8 см"],"Формула «pureau» для сланца: (длина плитки - нахлёст) / 2 = (40 - 8) / 2 = 32 / 2 = 16 см."],
+["В масштабе 1/50 5 см на плане соответствуют:",["2,50 м","2,00 м","2,25 м","3,00 м"],"1/50 означает, что 1 см на плане соответствует 50 см в реальности. 50 x 5 = 250 см, то есть 2,50 м."],
+["Минимальный уклон кровли зависит:",["От марки черепицы","От бюджета клиента","От текущих скидок","От материала, климатической зоны, степени открытости участка и длины ската"],"Минимальный уклон разный: он зависит от материала, климатической зоны, расположения (защищённое или открытое) и длины ската."],
+["Что означает HPV?",["Высокая защита от воды","Высокая вертикальная эффективность","Высокая паропроницаемость","Высокая жизненно важная профессия"],"HPV означает «hautement perméable à la vapeur d'eau» (с высокой паропроницаемостью): мембрана выпускает пар снизу, но не пропускает воду сверху."],
+["Подкровельную мембрану укладывают:",["От «égout» к «faîtage», верхнее полотно перекрывает нижнее","В любом направлении","Вертикально, от одной «rive» до другой","От «faîtage» к «égout»"],"Мембрану раскатывают от «égout» к «faîtage», верхнее полотно перекрывает нижнее, чтобы вода всегда шла поверх нахлёста. Нахлёст 10 см, а при уклоне 30 % и менее 20 см."],
+["Роль контрреек заключается в том, чтобы:",["Заменить рейки обрешётки","Крепить черепицу","Утеплять чердак","Создать воздушный зазор между мембраной и обрешёткой и дать воде стекать"],"Контробрешётка толщиной не менее 20 мм создаёт воздушный зазор между мембраной и обрешёткой: воздух циркулирует, а вода, попавшая под черепицу, стекает."],
+["Стыки реек обрешётки должны быть:",["Между двумя стропилами","Склеены","На сплошном настиле","На стропиле и смещены от ряда к ряду"],"Каждую рейку обрешётки крепят к каждой контррейке; стыки делают на стропиле и смещают от ряда к ряду."],
+["Чтобы проверить прямоугольность ската, проверяют, что:",["«Faîtage» параллелен «égout»","Мембрана натянута","Обе диагонали равны","Рейки обрешётки новые"],"Метод 3-4-5: от одного угла отмеряют 3 м по «rive» и 4 м по «égout»; диагональ должна быть 5 м."],
+["Рассчитано 500 черепиц + 5 % на потери, заказывают:",["505 черепиц","550 черепиц","525 черепиц","500 черепиц"],"Расчёт: 500 + 25 = 525 черепиц. 5 % от 500 дают 25; можно также посчитать 10 %, это 50, и разделить на 2."],
+["Что делают с обрезками мембраны и пластиковой упаковкой?",["Сжигают на месте","Прячут на чердаке","Выбрасывают в мусорный бак внизу на улице","Сортируют по видам для системы переработки REP PMCB"],"Обрезки мембраны и пластиковую упаковку сортируют по видам для системы приёма REP PMCB. Сжигать или выбрасывать их нельзя."],
+["Что такое «calepinage»?",["Это распределение рядов по скату, чтобы получить равномерный «pureau» и избежать лишней подрезки","Это расстояние между рейками обрешётки","Это длина ската минус «pureau»","Это диагональ от одного ската к другому"],"«Calepinage» это распределение рядов по длине ската, чтобы «pureau» был ровным, а резки было как можно меньше."],
+["Является ли подкровельная мембрана временной кровлей?",["Да","Нет"],"Она не должна оставаться открытой больше нескольких дней, максимум 8 дней. Кровлю укладывают по мере продвижения работ."]
+],
+qs:[
+{q:"Quel DTU s’applique aux tuiles de terre cuite à emboîtement ou à glissement à relief ?",a:["NF DTU 40.21","NF DTU 40.29","NF DTU 40.11","NF DTU 40.41"],c:0,x:"Le NF DTU 40.21 traite des tuiles de terre cuite à emboîtement ou à glissement à relief."},
+{q:"Quel DTU s’applique aux ardoises naturelles ?",a:["NF DTU 40.24","NF DTU 40.11","NF DTU 40.21","NF DTU 40.29"],c:1,x:"Le NF DTU 40.11 traite des ardoises naturelles."},
+{q:"Quel DTU traite des écrans souples de sous-toiture ?",a:["NF DTU 40.28","NF DTU 40.21","NF DTU 40.29","NF DTU 40.11"],c:2,x:"Le NF DTU 40.29 traite de la mise en œuvre des écrans souples de sous-toiture."},
+{q:"Le CCTP est :",a:["Le planning du chantier","L’habilitation de travail","Un DTU","Le document qui décrit les matériaux et ouvrages de ce chantier"],c:3,x:"Le CCTP (cahier des clauses techniques particulières) décrit les matériaux et les ouvrages de ce chantier précis. Un DTU, lui, vaut pour tous les chantiers."},
+{q:"L’égout est :",a:["La partie basse du versant","La rencontre des deux versants","Le bord latéral du versant","La partie haute du versant"],c:0,x:"L'égout est la partie basse du versant, là où l'eau s'écoule vers la gouttière."},
+{q:"Le faîtage est :",a:["Le bas du versant","Le bord du pignon","La ligne haute de rencontre de deux versants","La rive latérale"],c:2,x:"Le faîtage est la ligne haute où deux versants se rencontrent."},
+{q:"La rive est :",a:["Le haut du versant","Le bas du versant","La ligne de faîtage","Le bord latéral d’un versant"],c:3,x:"La rive est le bord latéral d'un versant, du côté du pignon."},
+{q:"Le pureau est :",a:["La partie cachée de la tuile","La noue","Le rampant du toit","La partie visible d’un élément de couverture posé"],c:3,x:"Le pureau est la partie visible d'un élément de couverture posé, celle qui n'est pas recouverte par le rang du dessus."},
+{q:"Hauteur 2,00 m pour une longueur horizontale de 5,00 m, la pente est de :",a:["50%","30%","40%","35%"],c:2,x:"(2/5)x100 =0,4x100 =40"},
+{q:"Une pente de 100% correspond à :",a:["90°","45°","35°","60°"],c:1,x:"Une pente de 100 % monte de 1 m pour 1 m de longueur horizontale : c'est un angle de 45°."},
+{q:"Ardoise de 40 x 30 cm, recouvrement de 8 cm, le pureau est de :",a:["11 cm","15 cm","16 cm","8 cm"],c:2,x:"Formule du pureau de l'ardoise : (Longueur ardoise - recouvrement) / 2 = (40 - 8) / 2 = 32 / 2 = 16 cm."},
+{q:"Au 1/50, 5 cm sur le plan représentent :",a:["2,50 m","2,00 m","2,25 m","3,00 m"],c:0,x:"1/50 signifie qu'1 cm sur le plan représente 50 cm dans la réalité. 50 x 5 = 250 cm soit 2,50 m."},
+{q:"La pente minimale d'une couverture dépend :",a:["De la marque de la tuile","Du budget du client","Des promotions du moment","Du matériau, de la zone climatique, de la situation et de la longueur du rampant"],c:3,x:"La pente minimale n'est pas la même pour toutes les couvertures : elle dépend du matériau, de la zone climatique, de la situation (abritée ou exposée) et de la longueur du rampant."},
+{q:"HPV signifie :",a:["Haute protection à l'eau","Haute performance verticale","Hautement perméable à la vapeur d'eau","Haute profession vitale"],c:2,x:"HPV veut dire hautement perméable à la vapeur d'eau : l'écran laisse sortir la vapeur du dessous, mais arrête l'eau venant du dessus."},
+{q:"L'écran de sous-toiture se pose :",a:["De l'égout vers le faîtage, le lé supérieur recouvrant le lé inférieur","Dans le sens que l'on veut","Verticalement, de rive à rive","Du faîtage vers l'égout"],c:0,x:"On déroule l'écran de l'égout vers le faîtage, le lé supérieur recouvrant le lé inférieur, pour que l'eau passe toujours par dessus le recouvrement. Le recouvrement est de 10 cm, ou 20 cm si la pente est de 30 % ou moins."},
+{q:"Le rôle des contre-liteaux est de :",a:["Remplacer les liteaux","Fixer les tuiles","Isoler les combles","Créer une lame d'air entre l'écran et les liteaux et laisser l'eau s'écouler"],c:3,x:"Les contre-liteaux, de 20 mm minimum d'épaisseur, créent une lame d'air entre l'écran et les liteaux : l'air circule et l'eau qui passerait sous les tuiles s'écoule."},
+{q:"Les joints des liteaux doivent être :",a:["Entre 2 chevrons","Collés","Sur la volige","Sur un chevron et décalés d'un rang à l'autre"],c:3,x:"Je fixe chaque liteau sur chaque contre-liteau; les joints se font sur un chevron et sont décalés d'un rang à l'autre"},
+{q:"Pour contrôler l'équerrage d'un versant, je vérifie que :",a:["Le faîtage est parallèle à l'égout","L'écran est tendu","Les deux diagonales sont égales","Les liteaux sont neufs"],c:2,x:"Méthode 3-4-5 : je mesure 3m sur une rive et 4m sur l'égout à partir du même angle; la diagonale doit faire 5m"},
+{q:"500 tuiles calculées + 5% de pertes, je commande :",a:["505 tuiles","550 tuiles","525 tuiles","500 tuiles"],c:2,x:"Calcul : 500 + 25 (5% de 500 nous donnant 25, on peut aussi calculer 10% ce qui donne 50 et ensuite diviser par 2) = 525 tuiles."},
+{q:"Que fait-on des chutes d'écran et des emballages plastiques ?",a:["On les brûle sur place","On les cache dans les combles","On les met dans une poubelle en bas dans la rue","On les trie par famille pour une filière de reprise (REP PMCB)"],c:3,x:"Les chutes d'écran et les emballages plastiques se trient par famille, pour la filière de reprise REP PMCB. Les brûler ou les jeter est interdit."},
+{q:"Qu'est-ce que le calepinage ?",a:["C'est répartir les rangs sur le rampant pour obtenir un pureau régulier (et éviter les coupes inutiles)","C'est la distance entre les liteaux","C'est la longueur du rampant moins le pureau","C'est la diagonale d'un versant à l'autre"],c:0,bonus:1,x:"Le calepinage répartit les rangs sur la longueur du rampant, pour que le pureau soit régulier et qu'il y ait le moins de coupes possible."},
+{q:"Est-ce que l'écran de sous-toiture est une couverture provisoire ?",a:["Oui","Non"],c:1,bonus:1,x:"Il ne doit pas rester exposé plus de quelques jours (8 jours maximum). On couvre au fur et à mesure"}
+]},
+{id:"vocabulaire-comble",vocab:1,title:"Vocabulaire du comble",desc:"QCM sur le chapitre \"Vocabulaire du comble\"",
+ru:[
+["Плоская наклонная поверхность кровли:",[]],
+["Нижняя часть ската, откуда вода стекает в водосточный желоб:",[]],
+["Верхняя линия, где сходятся 2 ската:",[]],
+["Боковой край ската, со стороны фронтона:",[]],
+["Длина ската, измеренная по уклону, от «égout» до «faîtage»:",[]],
+["Внутреннее пересечение 2 скатов, образующее входящий угол:",[]],
+["Внешнее пересечение 2 скатов, образующее выступающий угол:",[]],
+["Элемент стропильной системы, уложенный по уклону, на который крепятся «liteaux»:",[]],
+["Горизонтальный элемент стропильной системы, на который опираются «chevrons»:",[]],
+["Горизонтальная рейка, прибитая к «chevrons», на которую укладывают черепицу:",[]],
+["Тонкая доска, прибитая к «chevrons», на которую укладывают сланец:",[]],
+["Рейка, прибитая к «chevron» поверх мембраны, которая создаёт воздушный зазор:",[]],
+["Видимая часть черепицы или сланцевой плитки после укладки:",[]],
+["Часть элемента, закрытая элементом верхнего ряда:",[]],
+["Распределение рядов по скату, чтобы получить равномерный «pureau» и избежать лишней подрезки:",[]]
+],
+qs:[
+{q:"Surface plane inclinée de la toiture :",a:["Rive","Faîtage","Égout","Versant (ou pan)"],c:3},
+{q:"Partie basse du versant, où l'eau s'écoule vers la gouttière :",a:["Faîtage","Noue","Égout","Rampant"],c:2},
+{q:"Ligne haute où se rencontrent 2 versants :",a:["Faîtage","Arêtier","Rive","Noue"],c:0},
+{q:"Bord latéral d'un versant (pignon) :",a:["Arêtier","Rive","Faîtage","Égout"],c:1},
+{q:"Longueur du versant mesurée dans la pente, de l'égout au faîtage :",a:["Rampant","Pureau","Versant","Recouvrement"],c:0},
+{q:"Rencontre rentrante de 2 versants :",a:["Arêtier","Noue","Faîtage","Versant"],c:1},
+{q:"Rencontre saillante de 2 versants :",a:["Arêtier","Noue","Volige","Rive"],c:0},
+{q:"Pièce de charpente posée dans la pente, qui porte les liteaux :",a:["Panne","Contre-liteau","Arbalétrier","Chevron"],c:3},
+{q:"Pièce de charpente horizontale qui porte les chevrons :",a:["Panne","Chevron","Entrait simple","Poinçon"],c:0},
+{q:"Latte horizontale clouée sur les chevrons, qui reçoit les tuiles :",a:["Contre-liteau","Liteau","Volige","Chevron"],c:1},
+{q:"Planche mince clouée sur les chevrons, qui reçoit les ardoises :",a:["Volige","Liteau","Contre-liteau","Chevron"],c:0},
+{q:"Latte clouée sur le chevron, par-dessus l'écran, qui crée une lame d'air :",a:["Liteau","Contre-liteau","Volige","Panne"],c:1},
+{q:"Partie visible d'une tuile ou d'une ardoise une fois posée :",a:["Recouvrement","Rampant","Pureau","Calepinage"],c:2},
+{q:"Partie d'un élément cachée par l'élément du rang supérieur :",a:["Recouvrement","Pureau","Calepinage","Entraxe"],c:0},
+{q:"Répartir les rangs sur le rampant pour obtenir un pureau régulier et éviter les coupes inutiles :",a:["Pureau","Recouvrement","Équerrage","Calepinage"],c:3}
+]},
+{id:"tuile-emboitement",title:"La tuile à emboîtement",desc:"QCM sur le chapitre \"La tuile à emboîtement\"",
+ru:[
+["Различают два вида пазовой черепицы: рельефную и черепицу…",["С перемычкой","С плоским «pureau»","С крючком"],"Это два разных DTU: NF DTU 40.21 для рельефной черепицы и NF DTU 40.211 для черепицы с плоским «pureau»."],
+["На морском побережье «открытая» местность соответствует прибрежной полосе глубиной около:",["5 км","20 км","40 км"],"У моря «открытая» местность включает прибрежную полосу около 5 км, вершины скал, узкие острова и полуострова. Линии в 20 и 40 км от моря служат для разделения климатических зон."],
+["Без технической карты производителя как кровельщик определяет «pureau»?",["Всегда берёт 20 см","Измеряет одну черепицу","Берёт среднее по нескольким черепицам"],"Черепица немного отличается от штуки к штуке: измеряют около десяти собранных черепиц и делят, чтобы получить средний «pureau»."],
+["Рейка обрешётки всегда должна опираться минимум на:",["Три опоры, то есть стропила","Две опоры, то есть стропила","Одну опору, то есть стропило"],"Рейка должна опираться минимум на 3 стропила, а её стыки смещаются от ряда к ряду."],
+["Какая высота рейки обрешётки недопустима?",["Более 32 мм","Менее 22 мм","Менее 38 мм"],"Рейка толщиной менее 22 мм не допускается: она слишком тонкая и не выдержит черепицу."],
+["Между подкровельной мембраной и нижней стороной реек обрешётки воздушный зазор должен быть не менее:",["5 мм","10 мм","20 мм"],"С гибкой мембраной контррейка толщиной не менее 20 мм даёт воздуху проходить между мембраной и нижней стороной черепицы."],
+["Вентиляция подкровельного пространства обеспечивается:",["Только входом воздуха в верхней части","Входом воздуха в нижней части и выходом в верхней","Только выходом воздуха в нижней части"],"Свежий воздух входит у «égout» и выходит у «faîtage»: это эффект тяги, которому помогает ветер."],
+["Для «solin» обычный известково-цементный раствор дозируется:",["3 к 1","2 к 1","1 к 1"],"Обычный цементный раствор в кровле не допускается, он слишком жёсткий: используют смешанный известково-цементный или известковый раствор."],
+["Чтобы разметить линии «pureau», кровельщик соединяет метки:",["Карандашом и линейкой","Лазерным уровнем","Отбивочным шнуром с синим или красным порошком"],"Это отбивка шнуром: натягивают шнур с порошком между двумя метками и отпускают, чтобы отбить ровную линию."],
+["Чтобы проверить прямоугольность «rive» рулеткой по теореме Пифагора, используют размеры:",["3 м / 4 м / 5 м","2 м / 3 м / 4 м","1 м / 2 м / 3 м"],"Пифагор: 3² + 4² = 9 + 16 = 25 = 5². Если диагональ ровно 5 м, угол прямой."],
+["«Ourne» в среднем соответствует вертикальному ряду из:",["2 черепиц","5 черепиц","10 черепиц"],"«Ourne» означает ширину вертикальной полосы, которую кровельщик укладывает, не сдвигаясь в сторону."],
+["У «égout» черепица первого ряда:",["Вся должна крепиться к основанию","Крепится через одну","Никогда не крепится"],"В любой ситуации вся черепица у «égout» и у «rive» крепится. В основной части это зависит от зоны, участка и уклона."],
+["У прохода через кровлю отгибы металлических полос обычно составляют:",["От 2 до 3 см","От 15 до 20 см","От 6 до 7 см"],"У проходки (дымоход, труба) металлические полосы поднимают на 6–7 см."],
+["В «noue» с уступами нос черепицы никогда не находится ближе к ребру желоба, чем на:",["2 см","8 см","20 см"],"В ендове «à redents» носик черепицы остаётся не ближе 8 см от кромки жёлоба, чтобы вода свободно стекала по дну ендовы."],
+["На стыках элементы «noue» перекрываются на:",["От 2 до 3 см","От 4 до 5 см","Минимум от 8 до 10 см"],"Производители требуют перекрытия не менее 10 см между двумя полосами «noue», и больше при малом уклоне."],
+["В чём преимущество сухой укладки «faîtières»?",["Лучшая вентиляция чердака","Укладка без подъёмной подкладки","Не нужно никакого крепления"],"Сухая укладка с вентилируемым уплотнителем выпускает воздух по всей длине «faîtage». Если «faîtage» заделан раствором, приходится добавлять вентиляционные черепицы."],
+["Вокруг дымохода обрамляющая балка оставляет противопожарный зазор:",["0,05 м","0,16 м","0,50 м"],"Это противопожарный отступ: 16 см от внутренней стенки дымохода до любого горючего материала. Современный DTU 24.1 говорит о «безопасном расстоянии», которое измеряется от наружной стенки дымохода."],
+["При обрамлении дымохода кровельщик начинает укладку с:",["Переднего фартука","Задней части","«Solin»"],"Вокруг дымохода кровельщик начинает снизу: с «bavette» со стороны «égout». Затем идёт вверх, и каждая деталь перекрывает нижнюю, так что вода никогда не попадает под неё."],
+["Высота подоконника мансардного окна должна быть не менее:",["50 см","70 см","90 см"],"Если подоконник ниже 90 см, нужны поручень и ограждение до 1 м от пола по Строительному кодексу Франции."],
+["«Axes crampon», используемые для крепления сервисных крюков:",["Заменяют стропило","Не дают стропилу расколоться","Служат только для черепицы"],"«Axe crampon» означает болт, который проходит через стропило насквозь и затягивается зубчатыми шайбами, вместо гвоздей, забитых в древесину."]
+],
+qs:[
+{q:"On distingue deux sortes de tuiles à emboîtement : les tuiles à relief et les tuiles…",a:["À barrette","À pureau plat","À crochet"],c:1,x:"Deux DTU différents : le NF DTU 40.21 pour les tuiles à relief, le NF DTU 40.211 pour les tuiles à pureau plat."},
+{q:"En bord de mer, la situation exposée correspond au littoral sur une profondeur d'environ :",a:["5 km","20 km","40 km"],c:0,x:"Au voisinage de la mer, la situation exposée couvre le littoral sur environ 5 km, le sommet des falaises et les îles ou presqu'îles étroites. Les lignes à 20 et 40 km de la mer servent, elles, à délimiter les zones climatiques."},
+{q:"Sans fiche technique du fabricant, comment le couvreur trouve-t-il le pureau ?",a:["Il prend toujours 20 cm","Il mesure une seule tuile","Il fait une moyenne sur plusieurs tuiles"],c:2,x:"Les tuiles varient légèrement d'une à l'autre : on mesure une dizaine de tuiles assemblées et on divise pour obtenir le pureau moyen."},
+{q:"Une latte doit toujours porter sur au minimum :",a:["Trois appuis (chevrons)","Deux appuis (chevrons)","Un seul appui (chevron)"],c:0,x:"Le liteau doit prendre appui sur 3 chevrons minimum, et ses joints sont décalés d'un rang à l'autre."},
+{q:"Quelle hauteur de liteau n'est pas admise ?",a:["Plus de 32 mm","Moins de 22 mm","Moins de 38 mm"],c:1,x:"Un liteau de moins de 22 mm n'est pas admis : trop mince, il ne porterait pas correctement les tuiles."},
+{q:"Entre l'écran de sous-toiture et la sous-face des liteaux, la lame d'air doit être d'au minimum :",a:["5 mm","10 mm","20 mm"],c:2,x:"Avec un écran souple, la contrelatte de 20 mm minimum laisse l'air circuler entre l'écran et la sous-face des tuiles."},
+{q:"La ventilation de la sous-face de la toiture est assurée par :",a:["Une entrée d'air en partie haute seulement","Une entrée d'air en partie basse et une sortie en partie haute","Une sortie d'air en partie basse seulement"],c:1,x:"L'air frais entre à l'égout et ressort au faîtage : c'est l'effet de tirage, aidé par le vent."},
+{q:"Pour un solin, le mortier bâtard normal est dosé à :",a:["3 pour 1","2 pour 1","1 pour 1"],c:0,x:"Le mortier de ciment courant n'est pas admis en couverture, trop rigide : on utilise un mortier bâtard (ciment + chaux) ou un mortier de chaux."},
+{q:"Pour ligner les pureaux, le couvreur relie les repères avec :",a:["Un crayon et une règle","Un niveau laser","Un cordeau coloré à la poudre bleue ou rouge"],c:2,x:"C'est le battage au cordeau : on tend le cordeau imprégné de poudre entre deux repères, puis on le claque pour marquer un trait bien droit."},
+{q:"Pour vérifier l'équerrage d'une rive au mètre roulant (Pythagore), on utilise les mesures :",a:["3 m / 4 m / 5 m","2 m / 3 m / 4 m","1 m / 2 m / 3 m"],c:0,x:"Pythagore : 3² + 4² = 9 + 16 = 25 = 5². Si la diagonale fait bien 5 m, l'angle est droit."},
+{q:"Une ourne correspond en moyenne à une travée verticale de :",a:["2 tuiles","5 tuiles","10 tuiles"],c:1,x:"L'ourne, c'est la largeur de travée verticale que le couvreur pose sans se déplacer sur le côté."},
+{q:"À l'égout, les tuiles du premier rang :",a:["Doivent toutes être fixées sur le support","Sont fixées une sur deux","Ne sont jamais fixées"],c:0,x:"Quelle que soit la situation, toutes les tuiles d'égout et de rive sont fixées. En partie courante, ça dépend de la zone, du site et de la pente."},
+{q:"Contre une pénétration, les relevés des bandes métalliques font en général :",a:["2 à 3 cm","15 à 20 cm","6 à 7 cm"],c:2,x:"Contre une pénétration (souche, tuyau), les bandes métalliques remontent en relevé de 6 à 7 cm environ."},
+{q:"Dans une noue à redents, le nez des tuiles reste à une distance de l'arête d'encaissement jamais inférieure à :",a:["2 cm","8 cm","20 cm"],c:1,x:"Dans une noue à redents, le nez des tuiles reste à 8 cm au moins de l'arête d'encaissement, pour laisser passer l'eau au fond de la noue."},
+{q:"Aux jonctions, les éléments de noue se recouvrent de :",a:["2 à 3 cm","4 à 5 cm","8 à 10 cm minimum"],c:2,x:"Les fabricants demandent au moins 10 cm de recouvrement entre deux bandes de noue, et plus quand la pente est faible."},
+{q:"Quel est l'avantage de la pose des faîtières à sec ?",a:["Une meilleure ventilation du comble","Une pose sans rehausse","Aucun besoin de fixation"],c:0,x:"Le faîtage à sec avec closoir ventilé laisse sortir l'air sur toute sa longueur. Un faîtage scellé au mortier, lui, oblige à ajouter des chatières."},
+{q:"Autour d'une cheminée, le chevêtre laisse un vide coupe-feu de :",a:["0,05 m","0,16 m","0,50 m"],c:1,x:"C'est l'écart au feu : 16 cm entre l'intérieur du conduit et tout matériau combustible. Le DTU 24.1 actuel parle de « distance de sécurité », mesurée depuis l'extérieur du conduit."},
+{q:"Pour un entourage de cheminée, le couvreur commence la pose par :",a:["La bavette","Le derrière","Le solin"],c:0,x:"Autour d'une cheminée, le couvreur commence par le bas : la bavette, côté égout. On remonte ensuite, chaque pièce recouvrant celle du dessous, pour que l'eau ne passe jamais dessous."},
+{q:"La hauteur d'allège d'une fenêtre de toit doit être d'au minimum :",a:["50 cm","70 cm","90 cm"],c:2,x:"En dessous de 90 cm d'allège, il faut une barre d'appui et une protection jusqu'à 1 m du plancher (Code de la construction)."},
+{q:"Les « axes crampon » utilisés pour fixer les crochets de service :",a:["Remplacent le chevron","Empêchent le chevron d'éclater","Servent uniquement pour les tuiles"],c:1,x:"L'axe crampon est un boulon qui traverse le chevron de part en part, serré par des rondelles crampons, au lieu de pointes enfoncées dans le bois."}
+]},
+{id:"securite",title:"La sécurité",desc:"QCM sur le chapitre \"La sécurité\"",
+ru:[
+["Какая доля пострадавших от падений в строительстве приходится на кровельщиков (исследования OPPBTP)?",[],"По базе несчастных случаев OPPBTP, 27 % тяжёлых или смертельных падений с высоты приходится на кровельщиков, то есть примерно 1 из 4. Это столько же, сколько в общестроительных работах, хотя кровельщиков намного меньше."],
+["Рядом с линией электропередачи напряжением МЕНЕЕ 50 000 В кровельщик должен работать на расстоянии:",["Более 3 м","Более 1 м","Более 50 см"],"Трудовой кодекс Франции требует минимум 3 м от линий менее 50 000 В и 5 м от линий 50 000 В и выше (статья R4534-108)."],
+["С электросчётчиком на стройке проблема. Что делает кровельщик?",["Чинит его сам","Продолжает работать","Сообщает ответственному"],"Любые работы на электроустановке требуют допуска по электробезопасности, который выдаёт работодатель. Без него ничего не трогают и сообщают ответственному."],
+["Какой материал создаёт риск заболевания при демонтаже старых кровель?",["Цинк","Натуральный сланец","Асбест"],"Асбест запрещён во Франции с 1997 года, но остаётся во многих старых крышах, например в волнистых листах или в искусственном сланце из фиброцемента. Его невидимые волокна вызывают тяжёлые болезни (рак лёгких и плевры), которые проявляются через 10–40 лет."],
+["С какими специалистами кровельщик работает одновременно на одном объекте?",["Маляр и плиточник","Каменщик и плотник","Штукатур и монтажник отопления"],"Каменщик, плотник и кровельщик часто работают друг за другом на одних и тех же лесах и вокруг одной крыши: здесь совместная работа самая прямая."],
+["Гвоздезабивной пистолет ВСЕГДА следует считать:",["Заряженным","Пустым","Безопасным"],"С ним всегда обращаются так, будто в нём есть гвозди: никогда не направляют на людей, не держат палец на спуске при переходе и отключают, когда не используют."],
+["Что делать, если болгарка (угловая шлифмашина) начинает вибрировать?",["Сильнее надавить","Немедленно выключить","Взять в другую руку"],"Ненормальная вибрация часто означает треснувший, повреждённый или плохо закреплённый диск, который может разорваться и разлететься осколками. Машину выключают и проверяют её и диск, прежде чем продолжить."],
+["Каковы 3 элемента треугольника огня?",["Вода, воздух и земля","Газ, пламя и огнетушитель","Горючее, окислитель и энергия зажигания"],"Нужны все 3 одновременно: то, что горит, кислород воздуха и источник тепла (пламя, искра). Если убрать хотя бы один, огонь не может начаться."],
+["На объекте, где он паяет, кровельщик обязательно должен иметь:",["Огнетушитель и разрешение на огневые работы","Грузовой подъёмник","Приставную лестницу"],"Пайка относится к огневым работам: на них оформляют разрешение на огневые работы, а подходящий огнетушитель держат под рукой. По данным INRS, около трети пожаров на работе связаны с такими работами."],
+["Чтобы поднять груз без травмы, нужно использовать силу:",["Спины","Ног","Вытянутых рук"],"Сгибают колени, держат спину прямо, а груз близко к телу, затем поднимаются за счёт силы бёдер."],
+["Что означает «SST»?",["Спасатель, оказывающий первую помощь на работе","Служба технической безопасности","Надзор за безопасностью кровли"],"SST оказывает первую помощь до приезда спасателей. На стройке, где 20 человек и больше работают дольше 15 дней и ведутся опасные работы, нужен хотя бы один такой человек. Обучение длится минимум 14 часов, сертификат действует 2 года."],
+["Кто предоставляет работнику СИЗ (средства индивидуальной защиты)?",["Работник, за свой счёт","Заказчик объекта","Работодатель, бесплатно"],"Трудовой кодекс (статья R4323-95) обязывает работодателя бесплатно выдавать СИЗ, а также обслуживать, чинить и заменять их."],
+["Когда кровельщик должен носить защитную обувь?",["Только на крыше","Постоянно","Только когда идёт дождь"],"Защитную обувь носят на объекте постоянно, а не только на крыше: опасность раздавить или проколоть ногу есть и на земле."],
+["На крыше БЕЗ коллективной защиты, даже для небольшого ремонта, кровельщик должен:",["Носить страховочную привязь, пристёгнутую к точке анкеровки","Работать быстрее","Сидеть на «faîtage»"],"Если коллективную защиту установить невозможно, Трудовой кодекс требует систему остановки падения: привязь, пристёгнутую к надёжной точке анкеровки (статьи R4323-61 и R4534-86)."],
+["Какова высота бортовой доски по краю настила строительных лесов?",["1 м","0,45 м","0,15 м"],"Все 3 размера есть у ограждения: верхний поручень на 1 м, промежуточный на 45 см и бортовая доска не ниже 15 см (Трудовой кодекс, статья R4534-78). Бортовая доска не даёт инструментам и материалам упасть вниз."],
+["Без точек крепления до какой максимальной высоты можно обеспечить устойчивость опорных лесов с помощью стабилизатора?",["4 м","8 м","20 м"],"Без точек крепления стабилизатора хватает только до 8 м. Выше леса нужно крепить к фасаду."],
+["На подвесных лесах какое максимальное расстояние между двумя кронштейнами?",["3 м","6 м","10 м"],"На лесах на кронштейнах расстояние между двумя опорами настила не должно превышать 3 м (стандарт NF P 93-354)."],
+["Переносная лестница прежде всего является:",["Рабочее место","Строительные леса","Средство доступа"],"Трудовой кодекс (статья R4323-63) запрещает использовать лестницу как рабочее место, кроме случаев технической невозможности или коротких, неповторяющихся работ с низким риском. На ней поднимаются, а не работают."],
+["Чтобы привязать приставную лестницу верёвкой, верёвку заводят за:",["Рейку обрешётки","Стропило","Водосточный желоб"],"Лестницу привязывают к стропилу: оно прочное и закреплено на каркасе. Рейка или желоб могут не выдержать нагрузки."],
+["На волнистых светопрозрачных листах (хрупкий материал) кровельщик:",["Никогда не ходит прямо по ним","Ходит по ним с осторожностью","Ходит только по волнам"],"Светопрозрачные листы, фиброцемент или старые металлические листы недостаточно прочны и проламываются под ногой. Трудовой кодекс (статья R4534-88) требует работать на досках, площадках или лестницах, чтобы никогда не опираться прямо на них."]
+],
+qs:[
+{q:"Parmi les victimes de chutes dans le BTP, quelle part sont des couvreurs (enquêtes OPPBTP) ?",a:["10 %","25 %","50 %"],c:1,x:"D'après la base d'accidents de l'OPPBTP, 27 % des chutes de hauteur graves ou mortelles concernent les métiers de la couverture, soit environ 1 sur 4. C'est autant que le gros œuvre, alors que les couvreurs sont bien moins nombreux."},
+{q:"Près d'une ligne électrique de MOINS de 50 000 V, le couvreur doit travailler à :",a:["Plus de 3 m","Plus de 1 m","Plus de 50 cm"],c:0,x:"Le Code du travail impose 3 m minimum autour des lignes de moins de 50 000 V, et 5 m pour les lignes de 50 000 V et plus (article R4534-108)."},
+{q:"Le compteur électrique du chantier a un problème. Que fait le couvreur ?",a:["Il le répare lui-même","Il continue à travailler","Il prévient le responsable"],c:2,x:"Toute intervention sur une installation électrique demande une habilitation électrique délivrée par l'employeur. Sans elle, on ne touche à rien et on prévient le responsable."},
+{q:"Quel matériau présente un risque de maladie lors du démontage de vieilles toitures ?",a:["Le zinc","L'ardoise","L'amiante"],c:2,x:"L'amiante est interdit en France depuis 1997, mais il reste dans beaucoup de vieux toits, par exemple les plaques ondulées ou les ardoises en fibrociment. Ses fibres invisibles provoquent des maladies graves (cancers du poumon et de la plèvre) qui se déclarent 10 à 40 ans après."},
+{q:"Avec quels corps de métier le couvreur travaille-t-il en co-activité directe ?",a:["Le peintre et le carreleur","Le maçon et le charpentier","Le plâtrier et le chauffagiste"],c:1,x:"Le maçon, le charpentier et le couvreur se succèdent souvent sur le même échafaudage et autour du même toit : c'est là que la co-activité est la plus directe."},
+{q:"Un pistolet cloueur doit TOUJOURS être considéré comme :",a:["Chargé","Vide","Sans danger"],c:0,x:"On le manipule toujours comme s'il contenait des clous : jamais pointé vers quelqu'un, pas de doigt sur la détente quand on se déplace, et on le débranche quand on ne s'en sert pas."},
+{q:"Que faire si la disqueuse (meuleuse) se met à vibrer ?",a:["Appuyer plus fort","L'arrêter immédiatement","Changer de main"],c:1,x:"Une vibration anormale annonce souvent un disque fissuré, abîmé ou mal fixé, qui peut éclater et projeter des morceaux. On l'arrête, puis on examine la machine et le disque avant de reprendre."},
+{q:"Quels sont les 3 éléments du triangle du feu ?",a:["L'eau, l'air et la terre","Le gaz, la flamme et l'extincteur","Le combustible, le comburant et l'énergie d'activation"],c:2,x:"Il faut les 3 en même temps : une matière qui brûle, l'oxygène de l'air et une source de chaleur (flamme, étincelle). Si on en retire un seul, le feu ne peut pas démarrer."},
+{q:"Sur un chantier où il soude, le couvreur doit obligatoirement avoir :",a:["Un extincteur et un permis de feu","Un monte-matériaux","Une échelle plate"],c:0,x:"Souder est un travail par point chaud : il se fait avec un permis de feu et un extincteur adapté à portée de main. Selon l'INRS, environ un tiers des incendies au travail viennent de ce type de travaux."},
+{q:"Pour soulever une charge sans se blesser, il faut utiliser la force :",a:["Du dos","Des jambes","Des bras tendus"],c:1,x:"On plie les genoux, on garde le dos droit et la charge près du corps, puis on se relève avec la force des cuisses."},
+{q:"Que veut dire « SST » ?",a:["Sauveteur Secouriste du Travail","Service Sécurité Technique","Surveillant Sécurité Toiture"],c:0,x:"Le SST donne les premiers secours en attendant les secours. Sur un chantier de 20 personnes ou plus pendant plus de 15 jours avec des travaux dangereux, il en faut au moins un. La formation dure 14 h minimum et le certificat vaut 2 ans."},
+{q:"Qui fournit les EPI (Équipements de Protection Individuelle) au salarié ?",a:["Le salarié, à ses frais","Le client du chantier","L'employeur, gratuitement"],c:2,x:"Le Code du travail (article R4323-95) oblige l'employeur à fournir gratuitement les EPI, et à les entretenir, les réparer et les remplacer."},
+{q:"Quand le couvreur doit-il porter ses chaussures de sécurité ?",a:["Seulement sur le toit","En permanence","Seulement quand il pleut"],c:1,x:"Les chaussures de sécurité se portent en permanence sur le chantier, pas seulement sur le toit : le risque d'écrasement ou de perforation existe aussi au sol."},
+{q:"Sur une toiture SANS protection collective, même pour une petite réparation, le couvreur doit :",a:["Porter un harnais attaché à un point d'ancrage","Travailler plus vite","Rester assis sur le faîtage"],c:0,x:"Quand aucune protection collective n'est possible, le Code du travail impose un système d'arrêt de chute : un harnais relié à un point d'ancrage solide (articles R4323-61 et R4534-86)."},
+{q:"Quelle est la hauteur d'une plinthe, en rive de plancher d'échafaudage ?",a:["1 m","0,45 m","0,15 m"],c:2,x:"Les 3 mesures existent sur un garde-corps : lisse haute à 1 m, lisse intermédiaire à 45 cm et plinthe d'au moins 15 cm (Code du travail, article R4534-78). La plinthe empêche les outils et les matériaux de tomber."},
+{q:"Sans points d'ancrage, jusqu'à quelle hauteur maximum peut-on stabiliser un échafaudage de pied avec un stabilisateur ?",a:["4 m","8 m","20 m"],c:1,x:"Sans points d'ancrage, un stabilisateur ne suffit que jusqu'à 8 m. Au delà, l'échafaudage doit être amarré à la façade."},
+{q:"Sur un échafaudage suspendu, quel écartement maximum entre deux consoles ?",a:["3 m","6 m","10 m"],c:0,x:"Sur un échafaudage en consoles, l'entraxe entre deux appuis de plancher ne doit pas dépasser 3 m (norme NF P 93-354)."},
+{q:"Une échelle portable est avant tout :",a:["Un poste de travail","Un échafaudage","Un moyen d'accès"],c:2,x:"Le Code du travail (article R4323-63) interdit d'utiliser une échelle comme poste de travail, sauf impossibilité technique ou travail court, non répétitif et à faible risque. Elle sert à monter, pas à travailler."},
+{q:"Pour amarrer une échelle plate avec une corde, on passe la corde sur :",a:["Un liteau","Un chevron","La gouttière"],c:1,x:"On amarre l'échelle sur un chevron, solide et fixé à la charpente. Un liteau ou une gouttière peuvent céder sous l'effort."},
+{q:"Sur des plaques ondulées translucides (matériau fragile), le couvreur :",a:["Ne marche jamais directement dessus","Marche dessus avec précaution","Marche uniquement sur les ondes"],c:0,x:"Plaques translucides, fibrociment ou tôles vétustes n'ont pas une résistance suffisante et cèdent sous le pied. Le Code du travail (article R4534-88) impose de travailler sur des planches, plateformes ou échelles pour ne jamais prendre appui directement dessus."}
+]},
+{id:"terminologie",vocab:1,title:"La terminologie",desc:"QCM sur le chapitre \"La terminologie\"",
+ru:[
+["Какая ферма позволяет обустроить чердак под жильё?",[]],
+["Как называется вертикальный элемент стропильной системы, иногда закрытый «épi»?",[]],
+["Как называется самая высокая линия крыши, образованная встречей двух скатов?",[]],
+["Как называется самая нижняя линия крыши?",[]],
+["ВЫСТУПАЮЩИЙ угол, образованный встречей двух скатов, называется:",[]],
+["ВНУТРЕННИЙ угол, образованный встречей двух скатов, называется:",[]],
+["«Saillie d'égout» (выступ крыши за стену) также называют:",[],"Также говорят «le forget»."],
+["Как называется «rive», которая примыкает к стене?",[]],
+["Как называется треугольный скат с двумя «arêtiers»?",[]],
+["На ломаной крыше «à la Mansard» самый КРУТОЙ скат называется:",[]],
+["Какой небольшой элемент обеспечивает вентиляцию чердака?",[]],
+["Какой элемент для гидроизоляции и украшения закрывает «poinçon»?",[]],
+["Крыша с одним скатом называется:",[]],
+["Сколько «arêtiers» у четырёхскатной крыши (два ската + две «croupes»)?",["Два","Три","Четыре"]],
+["Крыша «shed» (промышленное здание) служит прежде всего для того, чтобы:",["Впускать свет","Хранить дождевую воду","Обустроить этаж"]],
+["У какого слухового окна скат с уклоном, обратным основной крыше?",[]],
+["Какой из этих материалов является «мелкоштучным элементом» кровли?",["Лист цинка","Рулон мембраны","Кровельный сланец"]],
+["Какая порода дерева чаще всего используется для «litonnage» и «voligeage»?",["Пихта","Дуб","Тополь"]],
+["Чтобы уложить пазовую черепицу, на стропила крепят:",[]],
+["Какой станок в мастерской служит для гибки металлических листов?",[]]
+],
+qs:[
+{q:"Quelle ferme permet d'aménager les combles ?",a:["La ferme latine symétrique","La ferme sur blochet","La ferme en shed"],c:1},
+{q:"Comment s'appelle la pièce de charpente verticale, parfois recouverte d'un épi ?",a:["Le poinçon","Le chevron","L'arbalétrier"],c:0},
+{q:"Comment s'appelle la ligne la plus haute d'un toit, formée par la rencontre de deux versants ?",a:["L'égout","La noue","Le faîtage"],c:2},
+{q:"Comment s'appelle la ligne la plus basse d'un toit ?",a:["L'égoût","La rive de tête","La ligne de bris"],c:0},
+{q:"L'angle SAILLANT formé par la rencontre de deux versants s'appelle :",a:["La noue","L'arêtier","La rive latérale"],c:1},
+{q:"L'angle RENTRANT formé par la rencontre de deux versants s'appelle :",a:["L'arêtier","Le faîtage","La noue"],c:2},
+{q:"La saillie d'égout (dépassement du toit par rapport au mur) est aussi appelée :",a:["La queue de vache","Le pied de biche","La queue d'aronde"],c:0,x:"On dit aussi le forget."},
+{q:"Comment s'appelle une rive qui vient contre un mur ?",a:["La rive latérale","La rive en pénétration","La saillie de rive"],c:1},
+{q:"Comment s'appelle un versant triangulaire comportant deux arêtiers ?",a:["Le terrasson","Le brisis","La croupe"],c:2},
+{q:"Sur un toit à la Mansard, le versant le plus PENTU s'appelle :",a:["Le brisis","Le terrasson","La croupe"],c:0},
+{q:"Quel petit ouvrage assure la ventilation d'un comble ?",a:["Le chéneau","La chatière","La trappe d'accès"],c:1},
+{q:"Quel ouvrage d'étanchéité et de décoration recouvre le poinçon ?",a:["L'épi","Le châssis","La gouttière"],c:0},
+{q:"Un toit à un seul pan s'appelle :",a:["Un toit en pyramide","Un appentis","Un toit en L"],c:1},
+{q:"Un toit à quatre pentes (deux versants + deux croupes) comporte combien d'arêtiers ?",a:["Deux","Trois","Quatre"],c:2},
+{q:"Le toit en shed (bâtiment industriel) sert surtout à :",a:["Faire entrer la lumière","Stocker l'eau de pluie","Aménager un étage"],c:0},
+{q:"Quelle lucarne a un versant dont la pente est à l'inverse du toit principal ?",a:["La lucarne à chevalet","La lucarne en chien assis","La lucarne à la capucine"],c:1},
+{q:"Parmi ces matériaux, lequel est un « petit élément » de couverture ?",a:["Une feuille de zinc","Un rouleau de membrane","Une ardoise"],c:2},
+{q:"Quelle essence de bois est la plus utilisée pour le litonnage et le voligeage ?",a:["Le sapin","Le chêne","Le peuplier"],c:0},
+{q:"Pour poser des tuiles à emboîtement, on fixe sur les chevrons :",a:["Des voliges","Des liteaux","Des tasseaux trapézoïdaux"],c:1},
+{q:"Quelle machine d'atelier sert à plier les feuilles de métal ?",a:["La guillotine","La plieuse","La rouleuse"],c:1}
+]},
+{id:"ecrans-sous-toiture",title:"Les écrans de sous-toiture",desc:"QCM sur le chapitre \"Les écrans de sous-toiture\"",
+ru:[
+["Что такое подкровельный экран?",["Гидроизоляционная мембрана, которая заменяет кровлю","Синтетическая мембрана (гибкая, жёсткая или битумная) между кровлей и основанием","Теплоизоляция под черепицей","Водосточная система"],"Экран это мембрана под черепицей или сланцем. Он защищает от снежной пыли и пыли, но не заменяет кровлю: как временное укрытие от воды он служит не больше 8 дней."],
+["Какова одна из функций подкровельного экрана?",["Заменять кровлю при протечке","Снижать риск проникновения птиц и крупных насекомых на чердак","Увеличивать минимальный уклон кровли","Убирать необходимость в контррейках"],"Среди его функций: отводить протечки к «égout», ограничивать подъём черепицы ветром и снижать проникновение птиц и крупных насекомых. Он также позволяет уменьшить минимальный уклон, а не увеличить его."],
+["Какой NF DTU является нормативным документом для монтажа гибких подкровельных экранов?",[],"NF DTU 40.29 (ноябрь 2015) задаёт правила монтажа. NF EN 13859-1 это стандарт на сам продукт: любой экран должен иметь маркировку CE по нему. DTU 40.11 касается сланцевой кровли."],
+["Классификация E.S.T. экрана состоит из трёх букв. Что означает буква «E»?",["Толщина","Стойкость к проникновению воды","Эластичность","Воздействие среды"],"E = стойкость к проникновению воды (E1 лучшая), S = паропроницаемость (Sd1–Sd3), T = прочность на растяжение и разрыв гвоздём (TR1–TR3)."],
+["В классификации S (паропроницаемость) какой класс самый паропроницаемый (HPV)?",[],"Sd1 это HPV (высокая паропроницаемость): значение Sd не больше 0,1 м. Sd3 наименее проницаемый класс."],
+["При натянутой укладке на прерывистое основание без вентиляции снизу (в контакте с утеплителем) какой класс E требуется?",["","","E1 или E2","Класс не требуется"],"Без вентилируемого зазора под экраном требуется самый высокий уровень водонепроницаемости, E1, и экран HPV (Sd1)."],
+["При натянутой укладке на прерывистое основание с вентиляцией под экраном и шагом 90 см какой минимальный класс T требуется?",["","","","TR1 или TR2"],"Чем больше шаг, тем прочнее должен быть экран: TR1 до 45 см, TR2 до 60 см, TR3 до 90 см."],
+["Какой класс S требуется при контакте с комплексным утеплителем (сэндвич-панели / sarking)?",["","","","Неважно"],"Укладка в контакте с утеплителем, смонтированным снаружи (сэндвич-панели, sarking), допускается только для экранов HPV, то есть Sd1, с пароизоляцией снизу."],
+["Что из этого является примером сплошного основания?",["Стропила","Заводские фермы","ДСП или фанера","Клиновидные рейки («chanlattes»)"],"Сплошное основание это сплошной настил: доски, «voliges», ДСП или фанера. Между стропилами, фермами или «chanlattes» остаются промежутки."],
+["Какова минимальная толщина контррейки, обеспечивающей вентиляцию снизу?",[],"Контррейка толщиной не менее 2 см и шириной не менее 3,6 см: это воздушный зазор, который вентилирует черепицу снизу."],
+["Каков минимальный воздушный зазор между экраном и утеплителем для экрана с вентиляцией снизу (натянутая укладка)?",[],"Для экрана с вентиляцией снизу нужен воздушный зазор не менее 2 см между экраном и утеплителем, непрерывный от «égout» до «faîtage»."],
+["Как экран временно удерживается во время монтажа?",["Только приклеиванием","Гвоздями с широкой шляпкой или скобами в зоне нахлёста","Окончательным креплением на шурупы","Он не закреплён до установки контррейки"],"Его временно крепят гвоздями с плоской шляпкой или скобами там, где его потом закроет контррейка. Окончательно его закрепляет контррейка."],
+["Что обозначает «S» в соотношении сечения вентиляции в таблице типов монтажа?",["Сечение между утеплителем и сланцевой кровлей","Сечение между экраном и сланцевой кровлей","Сечение между утеплителем и экраном","Общая площадь кровли"],"В таблице учебного материала «S» обозначает сечение вентиляции между утеплителем и сланцем."],
+["Что считается «очень холодными зонами» по учебному материалу?",["Прибрежные зоны","Зоны на высоте более 600 м в климатической зоне H1","Все горные районы","Плотная городская застройка"],"Согласно учебному материалу, очень холодные зоны это зоны на высоте более 600 м в климатической зоне H1."],
+["В каком направлении укладывают подкровельные экраны?",["Параллельно линии наибольшего уклона","Перпендикулярно линии наибольшего уклона («égout»), снизу вверх","По диагонали","Только от «faîtage» к «égout»"],"Полотна раскатывают горизонтально, от «égout» к «faîtage»: каждое полотно перекрывает нижнее, как черепица, чтобы вода стекала по ним."],
+["При уклоне 30 % и меньше каков минимальный нахлёст полотен?",[],"Горизонтальный нахлёст полотен: 20 см при уклоне 30 % и меньше, 10 см при уклоне больше 30 %."],
+["Где на прерывистом основании обязательно должен находиться нахлёст торцов полотен?",["Где угодно","Над опорой (контррейкой)","Только у «faîtage»","Посередине стропила, вне опоры"],"Стык торцов полотен делают строго над опорой, с нахлёстом 10 см, под контррейкой."],
+["Почему у «égout» экран не должен быть виден в водосточном жёлобе?",["Только по эстетическим причинам","Потому что он не рассчитан на длительное воздействие УФ","Потому что жёлоб слишком узкий","Потому что правила запрещают это в любых случаях"],"Экран плохо переносит солнце: многие технические карты ограничивают воздействие УФ несколькими днями (например, 8 дней). У «égout» его заводят на капельник, который отводит воду в жёлоб."],
+["Как обеспечивается вентиляция у «faîtage» или «arêtier», заделанного раствором?",["Вентиляция невозможна","Через «chatières» или вентиляционную черепицу возле «faîtage»","Только через зазор 2–5 см в экране","Через воздушный зазор под утеплителем"],"Когда «faîtage» заделан раствором, воздух через него не выходит: чуть ниже ставят «chatières» или вентиляционную черепицу. Одного зазора 2–5 см в экране недостаточно."],
+["Нужен ли экрану Sd1 вентилируемый зазор при прямом контакте с утеплителем?",["Да, всегда минимум 2 см","Нет, его можно класть вплотную","Да, но только в горах","Нет, но пароизоляция тогда запрещена"],"Экран HPV (Sd1) можно укладывать прямо на утеплитель, без воздушного зазора. Но тогда нужна непрерывная пароизоляция с внутренней стороны."]
+],
+qs:[
+{q:"Qu'est-ce qu'un écran de sous-toiture ?",a:["Une membrane étanche qui remplace la couverture","Une membrane synthétique souple, rigide ou bitumineuse placée entre la couverture et le support","Un isolant thermique posé sous les tuiles","Un système de gouttière"],c:1,x:"L'écran est une membrane posée sous les tuiles ou les ardoises. Il protège de la neige poudreuse et de la poussière, mais ne remplace pas la couverture : il ne sert pas de mise hors d'eau plus de 8 jours."},
+{q:"Quel est l'un des rôles d'un écran de sous-toiture ?",a:["Remplacer la couverture en cas de fuite","Réduire le risque d'entrée d'oiseaux et de gros insectes dans les combles","Augmenter la pente minimale de couverture","Supprimer la nécessité de contre-lattes"],c:1,x:"Parmi ses rôles : guider les infiltrations vers l'égout, limiter le soulèvement des tuiles par le vent et réduire l'entrée d'oiseaux et de gros insectes. Il permet aussi de baisser la pente minimale, pas de l'augmenter."},
+{q:"Quel NF DTU est le texte de référence pour la mise en œuvre des écrans souples de sous-toiture ?",a:["NF DTU 40.11","NF DTU 40.29","NF DTU 45.10","NF EN 13859-1"],c:1,x:"Le NF DTU 40.29 (novembre 2015) fixe la mise en œuvre. La NF EN 13859-1 est la norme du produit : tout écran doit être marqué CE selon elle. Le DTU 40.11 concerne les ardoises."},
+{q:"Le classement E.S.T. d'un écran comporte trois lettres. Que signifie la lettre « E » ?",a:["Épaisseur","Résistance au passage de l'eau","Élasticité","Exposition"],c:1,x:"E = résistance au passage de l'Eau (E1 est la meilleure), S = perméance à la vapeur (Sd1 à Sd3), T = résistance à la Traction et à la déchirure au clou (TR1 à TR3)."},
+{q:"Dans le classement S (perméance à la vapeur d'eau), quelle classe est la plus perméable (HPV) ?",a:["Sd1","Sd2","Sd3","Sd4"],c:0,x:"Sd1, c'est le HPV (haute perméabilité à la vapeur d'eau) : valeur Sd de 0,1 m maximum. Sd3 est la classe la moins perméable."},
+{q:"Pour une pose tendue sur support discontinu sans ventilation en sous-face (au contact de l'isolant), quelle classe E est requise ?",a:["E1","E2","E1 ou E2","Aucune classe requise"],c:0,x:"Sans lame d'air ventilée sous l'écran, on exige le meilleur niveau d'étanchéité à l'eau, E1, avec un écran HPV (Sd1)."},
+{q:"Pour une pose tendue sur support discontinu avec ventilation sous l'écran et un entraxe de 90 cm, quelle classe T minimale est requise ?",a:["TR1","TR2","TR3","TR1 ou TR2"],c:2,x:"Plus l'entraxe est grand, plus l'écran doit être résistant : TR1 jusqu'à 45 cm, TR2 jusqu'à 60 cm, TR3 jusqu'à 90 cm."},
+{q:"Au contact d'un complexe isolant (panneaux sandwich / sarking), quelle classe S est requise ?",a:["Sd1","Sd2","Sd3","Peu importe"],c:0,x:"La pose au contact d'un isolant mis en œuvre par l'extérieur (panneaux sandwich, sarking) est réservée aux écrans HPV, donc Sd1, avec un pare-vapeur en sous-face."},
+{q:"Lequel de ces éléments est un exemple de support continu ?",a:["Chevrons","Fermettes industrialisées","Panneaux de particules ou contreplaqués","Chanlattes"],c:2,x:"Un support continu est un plancher plein : planches, voliges, panneaux de particules ou contreplaqué. Entre des chevrons, des fermettes ou des chanlattes, il reste des vides."},
+{q:"Quelle est l'épaisseur minimale de la contre-latte assurant la ventilation de la sous-face ?",a:["10 mm","20 mm","30 mm","40 mm"],c:1,x:"La contre-latte fait au moins 2 cm d'épaisseur et 3,6 cm de largeur : c'est la lame d'air qui ventile le dessous des tuiles."},
+{q:"Quelle est la lame d'air minimale entre l'écran et l'isolant pour un écran ventilé en sous-face (pose tendue) ?",a:["1 cm","2 cm","4 cm","6 cm"],c:1,x:"Avec un écran ventilé en sous-face, il faut au moins 2 cm d'air entre l'écran et l'isolant, en continu de l'égout au faîtage."},
+{q:"Comment l'écran est-il maintenu provisoirement pendant la pose ?",a:["Par collage uniquement","Par clouage (pointe à tête large) ou agrafage dans la zone de recouvrement","Par vissage définitif","Il n'est pas maintenu avant la pose de la contre-latte"],c:1,x:"On le fixe provisoirement avec des pointes à tête plate ou des agrafes, placées là où la contre-latte viendra le recouvrir. C'est la contre-latte qui le fixe définitivement."},
+{q:"Dans le tableau des types de mise en œuvre, que désigne « S » dans le rapport de section de ventilation ?",a:["Section entre isolant et ardoises","Section entre écran et ardoises","Section entre isolant et écran","Surface totale de la toiture"],c:0,x:"Dans le tableau du support de cours, « S » désigne la section de ventilation entre l'isolant et les ardoises."},
+{q:"Que considère-t-on comme « zones très froides » selon le support de cours ?",a:["Les zones littorales","Les zones d'altitude supérieure à 600 m en zone climatique H1","Toutes les zones de montagne","Les zones urbaines denses"],c:1,x:"Selon le support de cours, les zones très froides sont les zones d'altitude supérieure à 600 m en zone climatique H1."},
+{q:"Dans quel sens les écrans de sous-toiture sont-ils posés ?",a:["Parallèlement à la ligne de plus grande pente","Perpendiculairement à la ligne de plus grande pente (égout), de bas en haut","En diagonale","Du faîtage vers l'égout uniquement"],c:1,x:"On déroule les lés à l'horizontale, de l'égout vers le faîtage : chaque lé recouvre celui du dessous, comme des tuiles, pour que l'eau glisse dessus."},
+{q:"Pour une pente inférieure ou égale à 30 %, quel est le recouvrement minimum des lés ?",a:["10 cm","15 cm","20 cm","30 cm"],c:2,x:"Recouvrement horizontal des lés : 20 cm si la pente est de 30 % ou moins, 10 cm au-dessus de 30 %."},
+{q:"Sur un support discontinu, où doit impérativement se situer le recouvrement des abouts de lés ?",a:["À n'importe quel endroit","Au droit d'un support (contre-latte)","Uniquement au faîtage","Au milieu d'un chevron, hors support"],c:1,x:"La jonction des abouts de lés se fait impérativement au droit d'un support, avec 10 cm de recouvrement, sous la contre-latte."},
+{q:"En égout, pourquoi l'écran ne doit-il pas être apparent dans la gouttière ?",a:["Pour des raisons esthétiques uniquement","Car il n'est pas destiné à être exposé de manière prolongée aux UV","Car la gouttière est trop étroite","Parce que la réglementation l'interdit en toutes circonstances"],c:1,x:"L'écran supporte mal le soleil : beaucoup de fiches techniques limitent son exposition aux UV à quelques jours (8 jours par exemple). À l'égout, on le fait descendre sur un larmier qui conduit l'eau dans la gouttière."},
+{q:"Au faîtage ou à l'arêtier scellé, comment est assurée la ventilation ?",a:["Il n'y a pas de ventilation possible","Par des chatières ou tuiles de ventilation proches du faîtage","Par un jeu de 2 à 5 cm laissé dans l'écran uniquement","Par la lame d'air sous l'isolant"],c:1,x:"Quand le faîtage est scellé au mortier, l'air ne sort plus par le faîtage : on pose des chatières ou des tuiles de ventilation juste en dessous. Le jeu de 2 à 5 cm dans l'écran ne suffit pas seul."},
+{q:"Un écran classé Sd1 nécessite-t-il une lame d'air ventilée au contact direct de l'isolant ?",a:["Oui, toujours 2 cm minimum","Non, il peut être mis directement en contact avec la sous-face","Oui, mais seulement en climat de montagne","Non, mais un pare-vapeur est interdit dans ce cas"],c:1,x:"Un écran HPV (Sd1) peut être posé au contact de l'isolant, sans lame d'air. Mais il faut alors un pare-vapeur continu côté intérieur."}
+]},
+{id:"soudage",title:"Le soudage",desc:"QCM sur le chapitre \"Le soudage\"",
+ru:[
+["В кровле паяют, чтобы прочно соединить элементы и чтобы:",["Сделать соединения водонепроницаемыми","Изменить цвет металла","Облегчить конструкцию"],"Пайка соединяет элементы и делает соединения водонепроницаемыми: благодаря этому желоб или «chéneau» не протекает."],
+["Какой термин точнее всего называет «soudage» металлов в кровле?",[],"Точный термин «brasure»: детали соединяют другим металлом (оловом со свинцом), который плавится при более низкой температуре, чем детали, не расплавляя их."],
+["Какова температура плавления цинка?",[],"Цинк плавится при 419 °C. 327 °C это свинец, 1083 °C это медь."],
+["С каким металлом медь НЕ должна контактировать?",["Цинк","Нержавеющая сталь","Свинец"],"Вода никогда не должна стекать с более благородного металла (меди) на менее благородный (цинк): она уносит ионы меди, которые разъедают цинк. С нержавейкой или свинцом медь контактировать может."],
+["Цинк становится хрупким, если его гнуть в холод, ниже:",[],"Ниже 7 °C цинк не гнут и не формуют: на сгибе он может треснуть или сломаться."],
+["На воздухе медь защищается от коррозии благодаря:",["Слою ржавчины","Плёнке зелёной патины","Слою окалины"],"На воздухе медь покрывается зелёной патиной, которая её защищает. Её часто называют «vert-de-gris», хотя настоящая ярь-медянка это другое соединение, которое медь как раз разрушает."],
+["Паяльник кровельщика нагревается:",["Электричеством","Газом пропаном","Древесным углём"],"У паяльника кровельщика есть горелка, которая питается от баллона с пропаном, и кран для регулировки пламени, нагревающего жало."],
+["Чтобы паять, кровельщик открывает вентиль газового баллона:",["Только на четверть оборота","На полный оборот","До упора"],"Согласно учебному материалу: только четверть оборота. Газ открывают немного, чтобы дозировать его, и при проблеме кран можно быстро закрыть."],
+["У основания медное жало паяльника должно иметь толщину:",[],"Жало это медный блок толщиной у основания 5–6 мм: именно эта часть касается металла и делает шов."],
+["Для чего служит нашатырь?",["Для травления соединяемых деталей","Для очистки и лужения жала","Для охлаждения шва"],"Нашатырь (белый брусок) служит для очистки и лужения жала, чтобы олово держалось. Детали очищают флюсом, который наносят кистью."],
+["Самый распространённый припой содержит:",["33 % олова и 67 % свинца","67 % олова и 33 % свинца","100 % свинца"],"Самый распространённый припой: 33 % олова и 67 % свинца. Он продаётся прутками или брусками."],
+["При стыковке желоба или «chéneau» детали перекрываются на:",[],"Для пайки стыков элементов (желобов, «chéneaux») делают нахлёст 30–50 мм."],
+["Какая операция при пайке самая важная?",["Прихватка","Лужение (гладкий шов)","Очистка"],"Лужение это гладкий шов, при котором олово проникает в нахлёст. Это самая важная операция: именно она делает стык водонепроницаемым."],
+["Какую максимальную длину паяют при лужении, прежде чем дать остыть?",[],"За один раз паяют не больше 50 мм, затем дают шву остыть, прежде чем продолжить."],
+["Поперечный шов (перпендикулярно стыку) служит прежде всего для:",["Загнутых кромок","Возвратов карниза","Стыков желобов и «chéneaux»"],"Поперечный шов делают поперёк стыка, чтобы его усилить. Его используют для стыков желобов и «chéneaux»."],
+["После каждой пайки шов очищают:",["Тряпкой или губкой, смоченной чистой водой","Сухой металлической щёткой","Чистым флюсом"],"После каждой пайки шов протирают мокрой тряпкой или губкой, чтобы убрать остатки флюса: если их оставить, они разъедают металл."],
+["Хорошая пайка делается максимум за сколько проходов?",["Три","Два (лужение + усиление)","Пять"],"Сначала лужение (гладкий шов), затем усиление: на остывший гладкий шов наносят ещё припоя."],
+["Чтобы снять окалину с жала, используют:",["Мокрую тряпку","Кисть для кислоты","Металлическую щётку"],"Окалину снимают металлической щёткой, а затем трут жало о брусок нашатыря, чтобы его облудить."],
+["Почему нельзя хранить нашатырь в ящике с инструментами?",["От него ржавеют инструменты","Он может загореться","Он портит деревянные рукоятки"],"Нашатырь едкий: если хранить его с инструментами, они ржавеют. Его хранят отдельно."],
+["Рядом с горючими материалами кровельщик прекращает пайку до конца рабочего дня:",["За 5 минут","За полчаса или час","За 3 часа"],"Рядом с горючими материалами пайку прекращают за 30–60 минут до перерыва или конца дня, чтобы успеть убедиться, что нигде ничего не тлеет."]
+],
+qs:[
+{q:"En couverture, on soude pour assembler solidement les éléments et pour :",a:["Rendre les assemblages étanches à l'eau","Changer la couleur du métal","Alléger l'ouvrage"],c:0,x:"La soudure assemble les éléments et rend ces assemblages étanches à l'eau : c'est ce qui permet à une gouttière ou à un chéneau de ne pas fuir."},
+{q:"Quel est le terme le plus approprié pour le soudage des métaux en couverture ?",a:["Le rivetage","Le collage","La brasure"],c:2,x:"Le terme exact est brasure : on assemble avec un métal d'apport différent (étain et plomb), qui fond à plus basse température que les pièces, sans les faire fondre."},
+{q:"Quelle est la température de fusion du zinc ?",a:["327 °C","419 °C","1083 °C"],c:1,x:"Le zinc fond à 419 °C. 327 °C, c'est le plomb, et 1083 °C, c'est le cuivre."},
+{q:"Avec quel métal le cuivre ne doit-il PAS être en contact ?",a:["Le zinc","L'acier inoxydable","Le plomb"],c:0,x:"L'eau ne doit jamais couler d'un métal plus noble (le cuivre) vers un métal moins noble (le zinc) : elle emporte des ions de cuivre qui rongent le zinc. Le cuivre peut toucher l'inox ou le plomb.",l:["Voir un cas réel en photo","https://www.forumconstruire.com/construire/topic-360419-corrosion-toiture-zinc-avis-svp.php"]},
+{q:"Le zinc devient fragile si on le plie par temps froid, en dessous de :",a:["20 °C","15 °C","7 °C"],c:2,x:"En dessous de 7 °C, on évite de plier ou de façonner le zinc : il peut se fissurer ou casser au pli."},
+{q:"Au contact de l'air, le cuivre se protège de la corrosion grâce à :",a:["Une couche de rouille","Une pellicule de vert-de-gris","Une couche de calamine"],c:1,x:"À l'air, le cuivre se couvre d'une patine verte qui le protège. On l'appelle souvent vert-de-gris, même si le vrai vert-de-gris est un autre composé, qui abîme le cuivre."},
+{q:"Le fer à souder du couvreur est chauffé :",a:["À l'électricité","Au gaz propane","Au charbon de bois"],c:1,x:"Le fer du couvreur a un brûleur alimenté par une bouteille de gaz propane, avec un robinet qui règle la flamme chauffant la panne."},
+{q:"Pour souder, le couvreur ouvre le robinet de la bouteille de gaz :",a:["D'un quart de tour seulement","D'un tour complet","À fond, jusqu'en butée"],c:0,x:"D'après le support de cours : un quart de tour seulement. On ouvre peu pour doser le gaz, et on peut refermer le robinet très vite en cas de problème."},
+{q:"À sa base, la panne en cuivre du fer doit avoir une épaisseur de :",a:["1 à 2 mm","10 à 12 mm","5 à 6 mm"],c:2,x:"La panne est une masse de cuivre dont l'épaisseur à la base doit être de 5 à 6 mm : c'est cette partie qui touche le métal et fait la soudure."},
+{q:"À quoi sert le sel d'ammoniac ?",a:["À décaper les parties à assembler","À nettoyer et étamer la panne","À refroidir la soudure"],c:1,x:"Le sel d'ammoniac, en pain blanc, sert à nettoyer et étamer la panne pour que l'étain accroche. Pour décaper les pièces, on passe du décapant au pinceau."},
+{q:"L'alliage de métal d'apport le plus utilisé contient :",a:["33 % d'étain et 67 % de plomb","67 % d'étain et 33 % de plomb","100 % de plomb"],c:0,x:"L'alliage le plus utilisé contient 33 % d'étain et 67 % de plomb. On le trouve en baguettes ou en targettes."},
+{q:"Pour une jonction de gouttière ou de chéneau, les parties se recouvrent de :",a:["10 à 15 mm","5 à 8 mm","30 à 50 mm"],c:2,x:"Pour souder des jonctions d'éléments (gouttières, chéneaux), on prévoit un recouvrement de 30 à 50 mm."},
+{q:"Quelle est l'opération la plus importante de la soudure ?",a:["Le pointage","L'étamage (soudure lisse)","Le nettoyage"],c:1,x:"L'étamage, c'est la soudure lisse qui fait pénétrer l'étain dans le recouvrement. C'est l'opération la plus importante : c'est elle qui rend la jonction étanche."},
+{q:"Pendant l'étamage, quelle longueur maximale soude-t-on avant de laisser refroidir ?",a:["50 mm","150 mm","300 mm"],c:0,x:"On ne soude pas plus de 50 mm à la fois, puis on laisse refroidir la soudure avant de continuer."},
+{q:"La soudure transversale (perpendiculaire à la jonction) sert surtout pour :",a:["Les ourlets","Les retours d'entablement","Les jonctions de gouttières et de chéneaux"],c:2,x:"La soudure transversale (ou barrée) se fait en travers de la jonction pour la renforcer. On l'utilise pour les jonctions de gouttières et de chéneaux."},
+{q:"Après chaque soudure, on la nettoie avec :",a:["Un chiffon ou une éponge mouillée à l'eau claire","Une brosse métallique sèche","Du décapant pur"],c:0,x:"Après chaque soudure, on la nettoie avec un chiffon ou une éponge mouillée pour enlever les restes de décapant, qui rongent le métal s'ils restent."},
+{q:"Une bonne soudure se fait en combien de passes au maximum ?",a:["Trois","Deux (étamage + renforcement)","Cinq"],c:1,x:"D'abord l'étamage (la soudure lisse), puis le renforcement : on dépose du métal d'apport sur la soudure lisse, après l'avoir laissée refroidir."},
+{q:"Pour enlever la calamine formée sur la panne, on utilise :",a:["Un chiffon mouillé","Le pinceau à acide","Une brosse métallique"],c:2,x:"La calamine se retire avec une brosse métallique. On frotte ensuite la panne sur la pierre de sel d'ammoniac pour l'étamer."},
+{q:"Pourquoi ne faut-il pas ranger le sel d'ammoniac dans la caisse à outils ?",a:["Il fait rouiller les outils","Il risque de prendre feu","Il abîme les manches en bois"],c:0,x:"Le sel d'ammoniac est corrosif : rangé avec les outils, il les fait rouiller. On le range à part."},
+{q:"Près de parties inflammables, le couvreur arrête de souder avant la fin de la journée :",a:["5 minutes avant","Entre ½ h et 1 h avant","3 heures avant"],c:1,x:"Près de matériaux inflammables, on arrête de souder 30 à 60 minutes avant une pause ou la fin de la journée, pour pouvoir vérifier qu'aucun feu ne couve avant de partir."}
+]}
+];
+const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const $=id=>document.getElementById(id);
+const DOCS=[
+{t:"La couverture dans le bâti ancien",s:"DRAC Auvergne-Rhône-Alpes · Fiche conseil régionale n°01",d:"Les couvertures de la région (tuile creuse, plate et romane, zinc, ardoise, lauze, tavaillon…) et les recommandations pour les conserver ou les remplacer.",m:"PDF · 9 pages · juillet 2026",u:"https://www.culture.gouv.fr/content/download/396434/file/01_couverture_DRAC_ARA_20260701.pdf"},
+{t:"Annexes de toiture",s:"DRAC Auvergne-Rhône-Alpes · Fiche conseil régionale n°02",d:"Châssis de toit, verrières, lucarnes, cheminées, débords de toit, gouttières, ventilation et ornements de faîtage dans le bâti ancien.",m:"PDF · juillet 2026",u:"https://www.culture.gouv.fr/content/download/396435/file/02_annexes%20de%20toit_DRAC_ARA_20260701.pdf"},
+{t:"Les savoir-faire du couvreur zingueur parisien",s:"Ministère de la Culture · Inventaire du patrimoine culturel immatériel",d:"Fiche d'inventaire de 2017 : pose du zinc à tasseaux, gouttière à l'anglaise, soudure, outils, histoire du métier et formation.",m:"PDF · 21 pages · 490 Ko · 2017",u:"https://www.culture.gouv.fr/Media/Thematiques/Patrimoine-culturel-immateriel/Files/Fiches-inventaire-du-PCI/Les-savoir-faire-du-couvreur-zingueur-parisien"},
+{t:"Oméga 13 Ste Foy",s:"Edilians · Documentation tuile",d:"Tuile à emboîtement grand moule fortement galbée, fabriquée à Sainte-Foy-l'Argentière : caractéristiques, pureau, nombre au m², accessoires, cotations de pose et pentes minimales selon le DTU 40.21.",m:"PDF · février 2026",u:"https://edilians.com/media/productattach/1/0/105_fog_omega_13_ste_foy_12022026_bd.pdf"},
+{t:"Losangée Ste Foy",s:"Edilians · Documentation tuile",d:"Tuile à emboîtement grand moule faiblement galbée à relief, fabriquée à Quincieux : caractéristiques, pureau, nombre au m² et accessoires.",m:"PDF · février 2026",u:"https://edilians.com/media/productattach/2/2/228_fag_losangee_ste_foy_12022026_bd.pdf"},
+{t:"Joint de dilatation VMZINC",s:"VMZINC · Brochure technique",d:"Le joint EPDM et zinc qui absorbe la dilatation des gouttières et chéneaux : modèles T26 et T39, distance maximale entre deux joints, et pose pas à pas avec soudure lisse puis barrée.",m:"PDF · 8 pages · 2022",u:"https://assets.fedrusinternational.be/gen/VMZINC/Documentation/France/Collecte%20des%20eaux%20pluviales/BROCHURE%20TECHNIQUE_BD.pdf"}
+];
+const docsMain=$("docsMain"),dlist=$("dlist");
+const qhead=$("qhead"),bh=$("bh"),fig=$("fig"),svg=$("svg"),homeMain=$("homeMain"),list=$("list"),quizMain=$("quizMain"),card=$("card"),bar=$("bar"),ruIn=$("ru"),nextBtn=$("next"),hint=$("hint");
+const byId=id=>QCMS.find(z=>z.id===id);
+const emo=z=>'<span class="emo" aria-hidden="true">'+(z.vocab?"📝":"🎯")+'</span>';
+const plural=(n,w)=>n+" "+w+(n>1?"s":"");
+let mixQ=LS.get("rep-mix")!=="0";
+let ruOn=LS.get("rep-ru")==="1";
+let view=null,st=null,cur=null;
+const sessions={};
+const rq=qi=>view&&view.ru&&view.ru[qi]?view.ru[qi]:null;
+const tq=qi=>{const r=rq(qi);return esc(view.qs[qi].q)+(ruOn&&r?' <span class="ru" lang="ru">('+esc(r[0])+')</span>':"")};
+const tx=qi=>{const it=view.qs[qi],r=rq(qi);if(!it.x)return "";return esc(it.x)+(ruOn&&r&&r[2]?' <span class="ru" lang="ru">('+esc(r[2])+')</span>':"")+(it.l?' <a class="xl" href="'+esc(it.l[1])+'" target="_blank" rel="noopener">'+esc(it.l[0])+'&nbsp;↗</a>':"")};
+const ta=(qi,o)=>{const r=rq(qi);return esc(view.qs[qi].a[o])+(ruOn&&r&&r[1][o]?' <span class="ru" lang="ru">('+esc(r[1][o])+')</span>':"")};
+function getBest(id){let v=parseInt(LS.get("best-"+id)||"",10);if(isNaN(v)&&id==="eaux-pluviales")v=parseInt(LS.get("rep-best")||"",10);return isNaN(v)?null:v}
+const goodCount=()=>st?st.res.filter(r=>r.ok).length:0;
+
+function renderHome(){
+  view=null;st=null;cur=null;
+  document.body.classList.remove("quiz");
+  qhead.hidden=true;quizMain.hidden=true;bar.hidden=true;docsMain.hidden=true;homeMain.hidden=false;
+  $("oval").textContent=plural(QCMS.length,"QCM disponible");
+  $("dcount").textContent=plural(DOCS.length,"document");
+  document.querySelector(".docsl .qrow").classList.toggle("it",QCMS.length%2===1);
+  const row=(z,i)=>{
+    const b=getBest(z.id),n=z.qs.length;
+    return '<a class="qrow'+(i%2?" it":"")+'" href="#'+esc(z.id)+'"><span class="qt">'+emo(z)+esc(z.title)+'</span><span class="qm"><span'+(b!==null?' class="has"':"")+'>'+(b!==null?"Meilleur score : "+b+" / "+n:n+" questions")+'</span><span class="go">Commencer →</span></span></a>';
+  };
+  const qcm=QCMS.filter(z=>!z.vocab),voc=QCMS.filter(z=>z.vocab);
+  list.innerHTML=qcm.map(row).join("")+(qcm.length&&voc.length?'<span class="sep" aria-hidden="true"></span>':"")+voc.map((z,i)=>row(z,qcm.length+i)).join("");
+}
+
+function openQuiz(z){
+  view=z;cur=null;
+  document.body.classList.add("quiz");
+  homeMain.hidden=true;docsMain.hidden=true;fig.hidden=false;qhead.hidden=false;quizMain.hidden=false;bar.hidden=false;
+  bh.innerHTML='<div class="qh"><a class="back" href="#" aria-label="Tous les QCM"><span aria-hidden="true">←</span><span class="bt">Tous les QCM</span></a><div class="qtt"><h1>'+emo(z)+esc(z.title)+'</h1><p class="sub">'+esc(z.desc)+'</p></div></div><div class="stats" aria-live="polite"><span class="chip" id="cPos"></span><span class="chip" id="cOk"></span></div>';
+  const s=sessions[z.id];
+  if(s&&s.pos<s.order.length){st=s;if(st.res.length>st.pos)st.pos=st.res.length;renderQ()}else start(z.qs.map((_,i)=>i),"all");
+}
+
+function openDocs(){
+  view=null;st=null;cur=null;
+  document.body.classList.remove("quiz");
+  homeMain.hidden=true;quizMain.hidden=true;bar.hidden=true;fig.hidden=true;qhead.hidden=false;docsMain.hidden=false;
+  bh.innerHTML='<div class="qh"><a class="back" href="#" aria-label="Accueil"><span aria-hidden="true">←</span><span class="bt">Accueil</span></a><div class="qtt"><h1><span class="emo" aria-hidden="true">📄</span>Documents à télécharger</h1><p class="sub">Fiches et dossiers à lire pour la formation</p></div></div>';
+  dlist.innerHTML=DOCS.map(d=>'<article class="doc"><p class="src">'+esc(d.s)+'</p><h2>'+esc(d.t)+'</h2><p class="dd">'+esc(d.d)+'</p><div class="row"><span class="meta">'+esc(d.m)+'</span><a class="btn" href="'+esc(d.u)+'" target="_blank" rel="noopener">Ouvrir le PDF&nbsp;↗</a></div></article>').join("");
+}
+
+function route(){
+  const h=location.hash.slice(1),z=byId(h);
+  if(z)openQuiz(z);else if(h==="documents")openDocs();else renderHome();
+  window.scrollTo(0,0);
+}
+
+function chips(){
+  if(!view)return;
+  const n=st.order.length,done=st.pos>=n;
+  $("cPos").innerHTML=done?(st.mode==="all"?"Terminé":"Révision terminée"):'<span class="lg">'+(st.mode==="all"?"Question ":"Erreur ")+'</span>'+(st.pos+1)+'<span class="lg"> sur </span><span class="sh">/</span>'+n;
+  const g=goodCount();
+  $("cOk").innerHTML="<b>"+g+"</b> "+(g>1?"bonnes réponses":"bonne réponse");
+}
+
+function draw(){
+  if(!view||!st)return;
+  const W=fig.clientWidth,H=fig.clientHeight;if(!W||!H)return;
+  const nar=W<520,cmp=H<100,n=st.order.length;
+  const pc=W-(nar?22:40),x0=4,x1=pc+(nar?14:20);
+  const base=cmp?18:34,sl=cmp?4:8,b=cmp?7:9,g=cmp?16:28;
+  const top=x=>base+(x-x0)/(x1-x0)*sl;
+  const t0=top(x0),t1=top(x1),bot=t1+b+g;
+  const frac=n?goodCount()/n:0;
+  let h='<defs><linearGradient id="zf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef2f4"/><stop offset=".45" stop-color="#b3bdc2"/><stop offset="1" stop-color="#69747a"/></linearGradient>'
+   +'<linearGradient id="zp" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#727e85"/><stop offset=".35" stop-color="#e4eaed"/><stop offset="1" stop-color="#838e95"/></linearGradient></defs>';
+  const rs=cmp?12:16,re=cmp?7:9;
+  h+='<polygon points="0,'+(t0-rs)+' '+(x1+8)+','+(t1-rs)+' '+(x1+8)+','+(t1-re)+' 0,'+(t0-re)+'" fill="#6d4b37"/>';
+  h+='<polygon points="'+(x0+6)+','+(t0+b+g+4)+' '+(x1+4)+','+(t1+b+g+4)+' '+(x1-6)+','+(t1+b+g+(cmp?8:11))+' '+(x0+10)+','+(t0+b+g+(cmp?8:11))+'" fill="#000" opacity=".25"/>';
+  h+='<polygon points="'+x0+','+t0+' '+x1+','+t1+' '+x1+','+(t1+b)+' '+x0+','+(t0+b)+'" fill="#4c575e"/>';
+  if(frac>0){const xw=x1-frac*(x1-x0);h+='<polygon points="'+xw+','+(top(xw)+2)+' '+x1+','+(t1+2)+' '+x1+','+(t1+b)+' '+xw+','+(top(xw)+b)+'" fill="#5fb0f0"/>'}
+  h+='<polygon points="'+x0+','+(t0+b)+' '+x1+','+(t1+b)+' '+x1+','+(t1+b+g)+' '+x0+','+(t0+b+g)+'" fill="url(#zf)"/>';
+  h+='<line x1="'+x0+'" y1="'+(t0+b)+'" x2="'+x1+'" y2="'+(t1+b)+'" stroke="#f7fafb" stroke-width="'+(cmp?2:3)+'" stroke-linecap="round"/>';
+  h+='<rect x="'+(x0-2)+'" y="'+(t0-1)+'" width="4" height="'+(b+g+1)+'" rx="2" fill="#97a2a8"/><rect x="'+(x1-2)+'" y="'+(t1-1)+'" width="4" height="'+(b+g+1)+'" rx="2" fill="#97a2a8"/>';
+  const pw=nar?12:14;
+  h+='<polygon points="'+(pc-pw/2-5)+','+bot+' '+(pc+pw/2+5)+','+bot+' '+(pc+pw/2)+','+(bot+(cmp?6:10))+' '+(pc-pw/2)+','+(bot+(cmp?6:10))+'" fill="url(#zp)"/>';
+  if(cmp){
+    h+='<rect x="'+(pc-pw/2)+'" y="'+(bot+6)+'" width="'+pw+'" height="'+Math.max(0,H-bot-6)+'" fill="url(#zp)"/>';
+  }else{
+    h+='<rect x="0" y="'+(H-3)+'" width="'+W+'" height="3" fill="#7a5a46"/>';
+    h+='<rect x="'+(pc-pw/2)+'" y="'+(bot+10)+'" width="'+pw+'" height="'+Math.max(0,H-16-bot-10)+'" fill="url(#zp)"/>';
+    if(frac>0)h+='<rect x="'+(pc-1.5)+'" y="'+(bot+10)+'" width="3" height="'+Math.max(0,H-16-bot-10)+'" fill="#5fb0f0" opacity="'+(.35+.65*frac).toFixed(2)+'"/>';
+    for(let y=bot+24;y<H-22;y+=34)h+='<rect x="'+(pc-pw/2-3)+'" y="'+y+'" width="'+(pw+6)+'" height="4" rx="1" fill="#3a2418"/>';
+    h+='<path d="M'+(pc-pw/2)+' '+(H-16)+'H'+(pc+pw/2)+'V'+(H-9)+'Q'+(pc+pw/2)+' '+(H-3)+' '+(pc+pw/2-8)+' '+(H-3)+'H'+(pc-pw/2-6)+'V'+(H-9)+'Q'+(pc-pw/2)+' '+(H-9)+' '+(pc-pw/2)+' '+(H-14)+'Z" fill="#2e1d14" stroke="#8a6a56"/>';
+  }
+  const a=x0+12,z=pc-(nar?18:28);
+  for(let i=0;i<n;i++){
+    const hx=n>1?a+i*(z-a)/(n-1):(a+z)/2,ty=top(hx),r=st.res[i];
+    const isCur=i===st.pos&&st.pos<n;
+    const col=r?(r.ok?"#7ee2a2":"#ff8a70"):(isCur?"#ffffff":"#a8968a");
+    const up=isCur?(cmp?14:22):(cmp?9:15),w=nar?3:4;
+    h+='<rect x="'+(hx-w/2)+'" y="'+(ty-up)+'" width="'+w+'" height="'+(up+b+g-2)+'" rx="'+(w/2)+'" fill="'+col+'"/>';
+    h+='<rect x="'+(hx-w/2-1.5)+'" y="'+(ty+b-2)+'" width="'+(w+3)+'" height="4" rx="2" fill="'+col+'"/>';
+  }
+  svg.innerHTML=h;
+  draw.hook=i=>{const hx=n>1?a+i*(z-a)/(n-1):(a+z)/2;return{x:hx,y:top(hx)+5}};
+}
+const ro=new ResizeObserver(draw);ro.observe(fig);
+
+function drop(i){
+  if(!draw.hook)return;const p=draw.hook(i);
+  const gEl=document.createElementNS("http://www.w3.org/2000/svg","g");
+  gEl.setAttribute("class","drop");
+  gEl.innerHTML='<path d="M'+p.x+' '+(p.y-14)+'q-5 8 0 11q5-3 0-11z" fill="#5fb0f0"/>';
+  svg.appendChild(gEl);
+}
+
+function start(list,mode){
+  st={order:mixQ?shuf(list):list.slice(),pos:0,res:[],mode:mode};
+  sessions[view.id]=st;
+  renderQ();
+}
+
+function renderQ(){
+  if(st.pos>=st.order.length)return renderEnd();
+  const qi=st.order[st.pos],it=view.qs[qi];
+  if(!cur||cur.pos!==st.pos||cur.st!==st){
+    cur={pos:st.pos,st:st,qi:qi,opts:it.a.length>2?shuf(it.a.map((_,k)=>k)):it.a.map((_,k)=>k),done:false,k:-1};
+    window.scrollTo(0,0);
+  }
+  paintQ(true);
+}
+
+function paintQ(focus){
+  const qi=cur.qi,it=view.qs[qi];
+  card.innerHTML='<p class="qn"><span class="qnt">'+(st.mode==="all"?"Question ":"Révision, erreur ")+(st.pos+1)+" sur "+st.order.length+'</span>'+(it.bonus?'<span class="tag">Bonus</span>':"")+'</p>'
+    +'<h2 class="q" id="qt">'+tq(qi)+'</h2>'
+    +'<div class="opts" role="group" aria-labelledby="qt">'+cur.opts.map((o,k)=>'<button class="opt" id="o'+k+'" data-k="'+k+'"><span class="k">'+(k+1)+'</span><span>'+ta(qi,o)+'</span></button>').join("")+'</div>'
+    +'<p class="fb" id="fb"></p><p class="xp" id="xp" hidden></p>';
+  nextBtn.textContent=st.pos+1<st.order.length?"Question suivante":"Voir mon score";
+  nextBtn.hidden=true;hint.hidden=false;hint.textContent="Touches 1 à "+cur.opts.length+" pour répondre";
+  chips();draw();
+  if(cur.done)markDone(focus);
+  else if(focus&&st.pos>0){const f=$("o0");if(f)f.focus({preventScroll:true})}
+}
+
+function answer(k){
+  if(!cur||cur.done||k>=cur.opts.length)return;
+  const it=view.qs[cur.qi],pick=cur.opts[k],ok=pick===it.c;
+  cur.done=true;cur.k=k;
+  st.res.push({i:cur.qi,pick:pick,ok:ok});
+  markDone(true);chips();draw();if(ok)drop(st.pos);
+}
+
+function markDone(focus){
+  const it=view.qs[cur.qi],k=cur.k,ok=cur.opts[k]===it.c;
+  cur.opts.forEach((o,j)=>{const el=$("o"+j);el.disabled=true;if(o===it.c)el.classList.add("ok");else if(j===k)el.classList.add("ko");else el.classList.add("dim")});
+  const fb=$("fb");
+  fb.className="fb "+(ok?"ok":"ko");
+  fb.innerHTML=ok?"Bonne réponse.":"Raté, la bonne réponse est en vert.";
+  const xp=$("xp"),xt=tx(cur.qi);if(xt){xp.innerHTML="<b>Explication :</b> "+xt;xp.hidden=false}
+  nextBtn.hidden=false;hint.hidden=true;
+  if(focus){nextBtn.focus({preventScroll:true});requestAnimationFrame(()=>{const el=xp.hidden?fb:xp,lim=bar.getBoundingClientRect().top-10,d=el.getBoundingClientRect().bottom-lim;if(d>0)window.scrollBy({top:d,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})})}
+}
+
+function next(){if(!cur||!cur.done)return;st.pos++;renderQ()}
+
+function renderEnd(focus=true){
+  cur=null;
+  nextBtn.hidden=true;hint.hidden=true;
+  const n=st.order.length,total=view.qs.length,g=goodCount(),errs=st.res.filter(r=>!r.ok);
+  let best=null;
+  if(st.mode==="all"){const prev=getBest(view.id);best=prev===null?g:Math.max(prev,g);LS.set("best-"+view.id,String(best))}
+  const r=g/n;
+  const verdict=st.mode==="all"
+    ?(r>=.9?"Chapitre maîtrisé.":r>=.7?"Solide, il reste quelques points à revoir.":r>=.5?"La moitié est acquise, refais un tour.":"Reprends le chapitre, puis retente.")
+    :(errs.length?"Encore "+plural(errs.length,"erreur")+" à corriger.":"Toutes tes erreurs sont corrigées.");
+  card.innerHTML='<p class="qn">'+(st.mode==="all"?"Résultat":"Résultat de la révision")+'</p>'
+    +'<p class="score">'+g+'<span> / '+n+'</span></p>'
+    +'<p class="verdict">'+verdict+'</p>'
+    +(best!==null?'<p class="best">Meilleur score sur cet appareil : '+best+' / '+total+'</p>':"")
+    +'<div class="row"><div class="btns">'
+    +(errs.length?'<button class="btn" id="bErr">Revoir mes '+plural(errs.length,"erreur")+'</button>':"")
+    +'<button class="btn'+(errs.length?" ghost":"")+'" id="bAll">Recommencer les '+total+' questions</button>'
+    +'<a class="btn ghost" href="#">Tous les QCM</a></div>'
+    +'<label class="tog"><input type="checkbox" id="mix"'+(mixQ?" checked":"")+'> Mélanger l\'ordre des questions</label></div>'
+    +'<h2 class="sec">'+(errs.length?"À revoir":"Aucune erreur")+'</h2>'
+    +(errs.length?'<ul class="errs">'+errs.map(e=>{const it=view.qs[e.i];return '<li><p class="eq">'+tq(e.i)+'</p><p class="mine">Ta réponse : '+ta(e.i,e.pick)+'</p><p class="good">Bonne réponse : '+ta(e.i,it.c)+'</p>'+(it.x?'<p class="xpl"><b>Explication :</b> '+tx(e.i)+'</p>':"")+'</li>'}).join("")+'</ul>':'<p class="none">Rien à corriger sur ce tour.</p>');
+  chips();draw();
+  if(focus)window.scrollTo(0,0);
+  const be=$("bErr"),ba=$("bAll"),mx=$("mix");
+  if(be)be.addEventListener("click",()=>start(errs.map(e=>e.i),"errors"));
+  ba.addEventListener("click",()=>start(view.qs.map((_,i)=>i),"all"));
+  mx.addEventListener("change",()=>{mixQ=mx.checked;LS.set("rep-mix",mixQ?"1":"0")});
+  if(focus)(be||ba).focus({preventScroll:true});
+}
+
+card.addEventListener("click",e=>{const o=e.target.closest(".opt");if(o)answer(+o.dataset.k)});
+nextBtn.addEventListener("click",next);
+document.addEventListener("keydown",e=>{
+  if(!view||e.altKey||e.ctrlKey||e.metaKey)return;
+  const tag=e.target.tagName;
+  if(cur&&!cur.done&&/^[1-9]$/.test(e.key)){e.preventDefault();answer(+e.key-1);return}
+  if(cur&&cur.done&&(e.key==="Enter"||e.key==="ArrowRight")){if(tag==="BUTTON"&&e.key==="Enter")return;e.preventDefault();next()}
+});
+ruIn.checked=ruOn;
+ruIn.addEventListener("change",()=>{
+  ruOn=ruIn.checked;LS.set("rep-ru",ruOn?"1":"0");
+  if(!view||!st)return;
+  if(st.pos>=st.order.length)renderEnd(false);else if(cur)paintQ(false);
+});
+window.addEventListener("hashchange",route);
+
+window.claude?.hot?.snapshot?.(()=>({id:view?view.id:null,st:st}));
+const boot=d=>{
+  if(d&&d.id&&byId(d.id)&&d.st&&Array.isArray(d.st.order)&&Array.isArray(d.st.res)){d.st.pos=d.st.res.length;sessions[d.id]=d.st}
+  route();
+};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
