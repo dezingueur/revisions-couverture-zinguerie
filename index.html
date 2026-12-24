@@ -128,6 +128,9 @@ h2.sec{margin:34px 0 12px;font:400 clamp(32px,4vw,42px)/1 var(--serif);color:var
 .errs .mine{color:var(--ko)}
 .errs .good{color:var(--ok)}
 .errs .xpl{margin-top:4px;color:var(--muted)}
+.errs .num{color:var(--muted);font-weight:600;font-size:14px;margin-bottom:2px}
+.errs .num .tag{font-size:10px}
+.more{display:flex;justify-content:center;margin-top:18px}
 .xl{color:var(--or);font-weight:600;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
 .none{color:var(--ok);font-weight:600}
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:10;padding:10px max(5vw,16px) calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
@@ -260,8 +263,8 @@ qs:[
 {q:"Quelle est la pente minimale d'une gouttière ou d'un chéneau ?",a:["1 mm par mètre","3 mm par mètre","5 mm par mètre"],c:2,x:"Le DTU 40.5 demande une pente d'au moins 5 mm par mètre. Avec moins, l'eau s'écoule mal et les feuilles et le sable s'accumulent."},
 {q:"Pour éviter l'obstruction, le diamètre minimal d'un tuyau de descente est de :",a:["3 cm","6 cm","4 cm"],c:1,x:"Un tuyau trop étroit se bouche vite avec les feuilles et les débris : le diamètre minimal est de 6 cm."},
 {q:"Pour un chéneau triangulaire, la section calculée doit être majorée de :",a:["20 %","10 %","30 %"],c:0,x:"La forme triangulaire évacue moins bien l'eau : on majore de 20 % la section calculée."},
-{q:"Une gouttière de développé 333mm a une section utile de :",a:["57 cm2","133 cm2","113 cm2"],c:2,x:"La gouttière demi-ronde de développé 333 mm (la « 33 ») a une section utile de 113 cm². Les deux autres valeurs sont des pièges."},
-{q:"Quel est l'entraxe maximal entre 2 crochets de gouttière pendante ?",a:["80 cm","50 cm","30 cm"],c:1,x:"Les crochets d'une gouttière pendante sont espacés de 50 cm au maximum (DTU 40.5). Au delà, la gouttière pleine d'eau risque de fléchir."},
+{q:"Une gouttière de développé 333 mm a une section utile de :",a:["57 cm²","133 cm²","113 cm²"],c:2,x:"La gouttière demi-ronde de développé 333 mm (la « 33 ») a une section utile de 113 cm². Les deux autres valeurs sont des pièges."},
+{q:"Quel est l'entraxe maximal entre 2 crochets de gouttière pendante ?",a:["80 cm","50 cm","30 cm"],c:1,x:"Les crochets d'une gouttière pendante sont espacés de 50 cm au maximum (DTU 40.5). Au-delà, la gouttière pleine d'eau risque de fléchir."},
 {q:"Où se pose un crochet à queue ?",a:["Sur le dessus du chevron","Sur une plaque ondulée","Sur la contre-latte"],c:0,x:"Le crochet à queue repose sur le dessus du chevron, où sa queue est clouée : c'est lui qui porte la gouttière."},
 {q:"Pourquoi la pose des crochets est-elle une étape importante ?",a:["Elle détermine la/les pentes","Elle remplace la soudure","Elle permet de poser les joints de dilatation"],c:0,x:"La gouttière suit la ligne des crochets. En les posant, on fixe donc la pente (5 mm par mètre au minimum) : s'ils sont mal alignés, l'eau stagne."},
 {q:"Pourquoi une naissance doit-elle être légèrement conique ?",a:["Pour décorer la gouttière","Pour récupérer les feuilles","Pour bien s'emboîter avec le tuyau de descente"],c:2,x:"La naissance est le raccord entre la gouttière et le tuyau de descente. Légèrement conique, elle s'emboîte avec le tuyau."},
@@ -269,7 +272,7 @@ qs:[
 {q:"Aux jonctions, les éléments de gouttière se recouvrent de :",a:["30 mm minimum","50 mm minimum","10 mm minimum"],c:0,x:"Pour souder, les éléments se recouvrent de 30 mm au minimum (30 à 50 mm)."},
 {q:"Comment referme-t-on les crochets sur la gouttière ?",a:["On ne les referme pas","Sans trop serrer, pour ne pas brider la dilatation","Très serrés, pour maintenir la gouttière"],c:1,x:"Le zinc se dilate avec la chaleur. Des crochets trop serrés brideraient la gouttière, qui se déformerait et fatiguerait aux soudures."},
 {q:"Quel est l'avantage du joint de dilatation en néoprène ?",a:["Il ne demande pas de soudure","Il peut être posé à n'importe quel endroit de la pente","Il se pose uniquement en haute pente"],c:1,x:"Le joint en néoprène (EPDM) se pose à n'importe quel endroit de la pente. Il se soude quand même aux deux gouttières : on le pose sur le recouvrement puis on réalise les soudures."},
-{q:"Quelle est la 1ère étape de pose d'une gouttière rampante ?",a:["Façonner et poser les doublis métalliques","Poser les crochets","Souder les jonctions"],c:0,x:"On commence par les doublis métalliques : les crochets, posés ensuite, doivent les recouvrir."},
+{q:"Quelle est la 1re étape de pose d'une gouttière rampante ?",a:["Façonner et poser les doublis métalliques","Poser les crochets","Souder les jonctions"],c:0,x:"On commence par les doublis métalliques : les crochets, posés ensuite, doivent les recouvrir."},
 {q:"Les crochets de gouttière rampante doivent recouvrir les doublis de :",a:["Au moins 6 cm","Au moins 4 cm","Au moins 8 cm"],c:2,x:"Les crochets recouvrent les doublis d'au moins 8 cm."},
 {q:"Où place-t-on la naissance d'une gouttière rampante ?",a:["Au milieu de la gouttière","Le plus près possible de l'angle de la gouttière","En haute pente"],c:1,x:"On la place au plus près de l'angle de la gouttière, pour qu'elle recueille l'eau au point bas."},
 {q:"Le raccord de coudes entre la naissance et le tuyau de descente s'appelle :",a:["Le jeu de coudes / la volée","La cuvette","La crapaudine"],c:0,x:"Le jeu de coudes est le raccord de deux coudes qui ramène le tuyau de descente de la naissance jusqu'au mur."},
@@ -311,20 +314,20 @@ qs:[
 {q:"Le faîtage est :",a:["Le bas du versant","Le bord du pignon","La ligne haute de rencontre de deux versants","La rive latérale"],c:2,x:"Le faîtage est la ligne haute où deux versants se rencontrent."},
 {q:"La rive est :",a:["Le haut du versant","Le bas du versant","La ligne de faîtage","Le bord latéral d’un versant"],c:3,x:"La rive est le bord latéral d'un versant, du côté du pignon."},
 {q:"Le pureau est :",a:["La partie cachée de la tuile","La noue","Le rampant du toit","La partie visible d’un élément de couverture posé"],c:3,x:"Le pureau est la partie visible d'un élément de couverture posé, celle qui n'est pas recouverte par le rang du dessus."},
-{q:"Hauteur 2,00 m pour une longueur horizontale de 5,00 m, la pente est de :",a:["50%","30%","40%","35%"],c:2,x:"(2/5)x100 =0,4x100 =40"},
-{q:"Une pente de 100% correspond à :",a:["90°","45°","35°","60°"],c:1,x:"Une pente de 100 % monte de 1 m pour 1 m de longueur horizontale : c'est un angle de 45°."},
+{q:"Hauteur 2,00 m pour une longueur horizontale de 5,00 m, la pente est de :",a:["50 %","30 %","40 %","35 %"],c:2,x:"(2 / 5) × 100 = 0,4 × 100 = 40 %"},
+{q:"Une pente de 100 % correspond à :",a:["90°","45°","35°","60°"],c:1,x:"Une pente de 100 % monte de 1 m pour 1 m de longueur horizontale : c'est un angle de 45°."},
 {q:"Ardoise de 40 x 30 cm, recouvrement de 8 cm, le pureau est de :",a:["11 cm","15 cm","16 cm","8 cm"],c:2,x:"Formule du pureau de l'ardoise : (Longueur ardoise - recouvrement) / 2 = (40 - 8) / 2 = 32 / 2 = 16 cm."},
 {q:"Au 1/50, 5 cm sur le plan représentent :",a:["2,50 m","2,00 m","2,25 m","3,00 m"],c:0,x:"1/50 signifie qu'1 cm sur le plan représente 50 cm dans la réalité. 50 x 5 = 250 cm soit 2,50 m."},
 {q:"La pente minimale d'une couverture dépend :",a:["De la marque de la tuile","Du budget du client","Des promotions du moment","Du matériau, de la zone climatique, de la situation et de la longueur du rampant"],c:3,x:"La pente minimale n'est pas la même pour toutes les couvertures : elle dépend du matériau, de la zone climatique, de la situation (abritée ou exposée) et de la longueur du rampant."},
 {q:"HPV signifie :",a:["Haute protection à l'eau","Haute performance verticale","Hautement perméable à la vapeur d'eau","Haute profession vitale"],c:2,x:"HPV veut dire hautement perméable à la vapeur d'eau : l'écran laisse sortir la vapeur du dessous, mais arrête l'eau venant du dessus."},
-{q:"L'écran de sous-toiture se pose :",a:["De l'égout vers le faîtage, le lé supérieur recouvrant le lé inférieur","Dans le sens que l'on veut","Verticalement, de rive à rive","Du faîtage vers l'égout"],c:0,x:"On déroule l'écran de l'égout vers le faîtage, le lé supérieur recouvrant le lé inférieur, pour que l'eau passe toujours par dessus le recouvrement. Le recouvrement est de 10 cm, ou 20 cm si la pente est de 30 % ou moins."},
+{q:"L'écran de sous-toiture se pose :",a:["De l'égout vers le faîtage, le lé supérieur recouvrant le lé inférieur","Dans le sens que l'on veut","Verticalement, de rive à rive","Du faîtage vers l'égout"],c:0,x:"On déroule l'écran de l'égout vers le faîtage, le lé supérieur recouvrant le lé inférieur, pour que l'eau passe toujours par-dessus le recouvrement. Le recouvrement est de 10 cm, ou 20 cm si la pente est de 30 % ou moins."},
 {q:"Le rôle des contre-liteaux est de :",a:["Remplacer les liteaux","Fixer les tuiles","Isoler les combles","Créer une lame d'air entre l'écran et les liteaux et laisser l'eau s'écouler"],c:3,x:"Les contre-liteaux, de 20 mm minimum d'épaisseur, créent une lame d'air entre l'écran et les liteaux : l'air circule et l'eau qui passerait sous les tuiles s'écoule."},
-{q:"Les joints des liteaux doivent être :",a:["Entre 2 chevrons","Collés","Sur la volige","Sur un chevron et décalés d'un rang à l'autre"],c:3,x:"Je fixe chaque liteau sur chaque contre-liteau; les joints se font sur un chevron et sont décalés d'un rang à l'autre"},
-{q:"Pour contrôler l'équerrage d'un versant, je vérifie que :",a:["Le faîtage est parallèle à l'égout","L'écran est tendu","Les deux diagonales sont égales","Les liteaux sont neufs"],c:2,x:"Méthode 3-4-5 : je mesure 3m sur une rive et 4m sur l'égout à partir du même angle; la diagonale doit faire 5m"},
-{q:"500 tuiles calculées + 5% de pertes, je commande :",a:["505 tuiles","550 tuiles","525 tuiles","500 tuiles"],c:2,x:"Calcul : 500 + 25 (5% de 500 nous donnant 25, on peut aussi calculer 10% ce qui donne 50 et ensuite diviser par 2) = 525 tuiles."},
+{q:"Les joints des liteaux doivent être :",a:["Entre 2 chevrons","Collés","Sur la volige","Sur un chevron et décalés d'un rang à l'autre"],c:3,x:"Je fixe chaque liteau sur chaque contre-liteau ; les joints se font sur un chevron et sont décalés d'un rang à l'autre."},
+{q:"Pour contrôler l'équerrage d'un versant, je vérifie que :",a:["Le faîtage est parallèle à l'égout","L'écran est tendu","Les deux diagonales sont égales","Les liteaux sont neufs"],c:2,x:"Méthode 3-4-5 : je mesure 3 m sur une rive et 4 m sur l'égout à partir du même angle ; la diagonale doit faire 5 m."},
+{q:"500 tuiles calculées + 5 % de pertes, je commande :",a:["505 tuiles","550 tuiles","525 tuiles","500 tuiles"],c:2,x:"Calcul : 500 + 25 (5 % de 500 nous donnant 25, on peut aussi calculer 10 %, ce qui donne 50, et ensuite diviser par 2) = 525 tuiles."},
 {q:"Que fait-on des chutes d'écran et des emballages plastiques ?",a:["On les brûle sur place","On les cache dans les combles","On les met dans une poubelle en bas dans la rue","On les trie par famille pour une filière de reprise (REP PMCB)"],c:3,x:"Les chutes d'écran et les emballages plastiques se trient par famille, pour la filière de reprise REP PMCB. Les brûler ou les jeter est interdit."},
 {q:"Qu'est-ce que le calepinage ?",a:["C'est répartir les rangs sur le rampant pour obtenir un pureau régulier (et éviter les coupes inutiles)","C'est la distance entre les liteaux","C'est la longueur du rampant moins le pureau","C'est la diagonale d'un versant à l'autre"],c:0,bonus:1,x:"Le calepinage répartit les rangs sur la longueur du rampant, pour que le pureau soit régulier et qu'il y ait le moins de coupes possible."},
-{q:"Est-ce que l'écran de sous-toiture est une couverture provisoire ?",a:["Oui","Non"],c:1,bonus:1,x:"Il ne doit pas rester exposé plus de quelques jours (8 jours maximum). On couvre au fur et à mesure"}
+{q:"Est-ce que l'écran de sous-toiture est une couverture provisoire ?",a:["Oui","Non"],c:1,bonus:1,x:"Il ne doit pas rester exposé plus de quelques jours (8 jours maximum). On couvre au fur et à mesure."}
 ]},
 {id:"vocabulaire-comble",vocab:1,title:"Vocabulaire du comble",desc:"QCM sur le chapitre \"Vocabulaire du comble\"",
 ru:[
@@ -445,7 +448,7 @@ qs:[
 {q:"Quand le couvreur doit-il porter ses chaussures de sécurité ?",a:["Seulement sur le toit","En permanence","Seulement quand il pleut"],c:1,x:"Les chaussures de sécurité se portent en permanence sur le chantier, pas seulement sur le toit : le risque d'écrasement ou de perforation existe aussi au sol."},
 {q:"Sur une toiture SANS protection collective, même pour une petite réparation, le couvreur doit :",a:["Porter un harnais attaché à un point d'ancrage","Travailler plus vite","Rester assis sur le faîtage"],c:0,x:"Quand aucune protection collective n'est possible, le Code du travail impose un système d'arrêt de chute : un harnais relié à un point d'ancrage solide (articles R4323-61 et R4534-86)."},
 {q:"Quelle est la hauteur d'une plinthe, en rive de plancher d'échafaudage ?",a:["1 m","0,45 m","0,15 m"],c:2,x:"Les 3 mesures existent sur un garde-corps : lisse haute à 1 m, lisse intermédiaire à 45 cm et plinthe d'au moins 15 cm (Code du travail, article R4534-78). La plinthe empêche les outils et les matériaux de tomber."},
-{q:"Sans points d'ancrage, jusqu'à quelle hauteur maximum peut-on stabiliser un échafaudage de pied avec un stabilisateur ?",a:["4 m","8 m","20 m"],c:1,x:"Sans points d'ancrage, un stabilisateur ne suffit que jusqu'à 8 m. Au delà, l'échafaudage doit être amarré à la façade."},
+{q:"Sans points d'ancrage, jusqu'à quelle hauteur maximum peut-on stabiliser un échafaudage de pied avec un stabilisateur ?",a:["4 m","8 m","20 m"],c:1,x:"Sans points d'ancrage, un stabilisateur ne suffit que jusqu'à 8 m. Au-delà, l'échafaudage doit être amarré à la façade."},
 {q:"Sur un échafaudage suspendu, quel écartement maximum entre deux consoles ?",a:["3 m","6 m","10 m"],c:0,x:"Sur un échafaudage en consoles, l'entraxe entre deux appuis de plancher ne doit pas dépasser 3 m (norme NF P 93-354)."},
 {q:"Une échelle portable est avant tout :",a:["Un poste de travail","Un échafaudage","Un moyen d'accès"],c:2,x:"Le Code du travail (article R4323-63) interdit d'utiliser une échelle comme poste de travail, sauf impossibilité technique ou travail court, non répétitif et à faible risque. Elle sert à monter, pas à travailler."},
 {q:"Pour amarrer une échelle plate avec une corde, on passe la corde sur :",a:["Un liteau","Un chevron","La gouttière"],c:1,x:"On amarre l'échelle sur un chevron, solide et fixé à la charpente. Un liteau ou une gouttière peuvent céder sous l'effort."},
@@ -462,7 +465,7 @@ ru:[
 ["«Saillie d'égout» (выступ крыши за стену) также называют:",[],"Также говорят «le forget»."],
 ["Как называется «rive», которая примыкает к стене?",[]],
 ["Как называется треугольный скат с двумя «arêtiers»?",[]],
-["На ломаной крыше «à la Mansard» самый КРУТОЙ скат называется:",[]],
+["На ломаной крыше «à la Mansart» самый КРУТОЙ скат называется:",[]],
 ["Какой небольшой элемент обеспечивает вентиляцию чердака?",[]],
 ["Какой элемент для гидроизоляции и украшения закрывает «poinçon»?",[]],
 ["Крыша с одним скатом называется:",[]],
@@ -478,13 +481,13 @@ qs:[
 {q:"Quelle ferme permet d'aménager les combles ?",a:["La ferme latine symétrique","La ferme sur blochet","La ferme en shed"],c:1},
 {q:"Comment s'appelle la pièce de charpente verticale, parfois recouverte d'un épi ?",a:["Le poinçon","Le chevron","L'arbalétrier"],c:0},
 {q:"Comment s'appelle la ligne la plus haute d'un toit, formée par la rencontre de deux versants ?",a:["L'égout","La noue","Le faîtage"],c:2},
-{q:"Comment s'appelle la ligne la plus basse d'un toit ?",a:["L'égoût","La rive de tête","La ligne de bris"],c:0},
+{q:"Comment s'appelle la ligne la plus basse d'un toit ?",a:["L'égout","La rive de tête","La ligne de bris"],c:0},
 {q:"L'angle SAILLANT formé par la rencontre de deux versants s'appelle :",a:["La noue","L'arêtier","La rive latérale"],c:1},
 {q:"L'angle RENTRANT formé par la rencontre de deux versants s'appelle :",a:["L'arêtier","Le faîtage","La noue"],c:2},
 {q:"La saillie d'égout (dépassement du toit par rapport au mur) est aussi appelée :",a:["La queue de vache","Le pied de biche","La queue d'aronde"],c:0,x:"On dit aussi le forget."},
 {q:"Comment s'appelle une rive qui vient contre un mur ?",a:["La rive latérale","La rive en pénétration","La saillie de rive"],c:1},
 {q:"Comment s'appelle un versant triangulaire comportant deux arêtiers ?",a:["Le terrasson","Le brisis","La croupe"],c:2},
-{q:"Sur un toit à la Mansard, le versant le plus PENTU s'appelle :",a:["Le brisis","Le terrasson","La croupe"],c:0},
+{q:"Sur un toit à la Mansart, le versant le plus PENTU s'appelle :",a:["Le brisis","Le terrasson","La croupe"],c:0},
 {q:"Quel petit ouvrage assure la ventilation d'un comble ?",a:["Le chéneau","La chatière","La trappe d'accès"],c:1},
 {q:"Quel ouvrage d'étanchéité et de décoration recouvre le poinçon ?",a:["L'épi","Le châssis","La gouttière"],c:0},
 {q:"Un toit à un seul pan s'appelle :",a:["Un toit en pyramide","Un appentis","Un toit en L"],c:1},
@@ -779,11 +782,28 @@ function renderEnd(focus=true){
     +(best!==null?'<p class="best">Meilleur score sur cet appareil : '+best+' / '+total+'</p>':"")
     +'<div class="row"><div class="btns">'
     +(errs.length?'<button class="btn" id="bErr">Revoir mes '+plural(errs.length,"erreur")+'</button>':"")
+    +'<button class="btn ghost" id="bRead" aria-controls="secAll">Relire toutes les réponses</button>'
     +'<button class="btn'+(errs.length?" ghost":"")+'" id="bAll">Recommencer les '+total+' questions</button>'
     +'<a class="btn ghost" href="#">Tous les QCM</a></div>'
     +'<label class="tog"><input type="checkbox" id="mix"'+(mixQ?" checked":"")+'> Mélanger l\'ordre des questions</label></div>'
-    +'<h2 class="sec">'+(errs.length?"À revoir":"Aucune erreur")+'</h2>'
-    +(errs.length?'<ul class="errs">'+errs.map(e=>{const it=view.qs[e.i];return '<li><p class="eq">'+tq(e.i)+'</p><p class="mine">Ta réponse : '+ta(e.i,e.pick)+'</p><p class="good">Bonne réponse : '+ta(e.i,it.c)+'</p>'+(it.x?'<p class="xpl"><b>Explication :</b> '+tx(e.i)+'</p>':"")+'</li>'}).join("")+'</ul>':'<p class="none">Rien à corriger sur ce tour.</p>');
+    +'<h2 class="sec" id="secT"></h2><div id="secErr">'
+    +(errs.length?'<ul class="errs">'+errs.map(e=>{const it=view.qs[e.i];return '<li><p class="eq">'+tq(e.i)+'</p><p class="mine">Ta réponse : '+ta(e.i,e.pick)+'</p><p class="good">Bonne réponse : '+ta(e.i,it.c)+'</p>'+(it.x?'<p class="xpl"><b>Explication :</b> '+tx(e.i)+'</p>':"")+'</li>'}).join("")+'</ul>':'<p class="none">Rien à corriger sur ce tour.</p>')
+    +'</div><div id="secAll" hidden><ol class="errs">'+view.qs.map((it,i)=>'<li><p class="num">Question '+(i+1)+(it.bonus?'<span class="tag">Bonus</span>':"")+'</p><p class="eq">'+tq(i)+'</p><p class="good">Réponse : '+ta(i,it.c)+'</p>'+(it.x?'<p class="xpl"><b>Explication :</b> '+tx(i)+'</p>':"")+'</li>').join("")+'</ol>'
+    +'<div class="more"><button class="btn ghost" id="bHide">Masquer les réponses</button></div></div>';
+  const session=st,br=$("bRead");
+  const showAll=on=>{
+    session.showAll=on;
+    $("secAll").hidden=!on;$("secErr").hidden=on;
+    $("secT").textContent=on?"Toutes les réponses":errs.length?"À revoir":"Aucune erreur";
+    br.textContent=on?"Masquer les réponses":"Relire toutes les réponses";
+    br.setAttribute("aria-expanded",String(on));
+  };
+  showAll(!!session.showAll);
+  br.addEventListener("click",()=>{
+    showAll(!session.showAll);
+    if(session.showAll)window.scrollTo({top:$("secT").getBoundingClientRect().top+window.scrollY-12,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+  });
+  $("bHide").addEventListener("click",()=>{showAll(false);window.scrollTo(0,0);br.focus({preventScroll:true})});
   chips();draw();
   if(focus)window.scrollTo(0,0);
   const be=$("bErr"),ba=$("bAll"),mx=$("mix");
